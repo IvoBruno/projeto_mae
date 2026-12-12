@@ -1,14 +1,17 @@
 \section{OBJETIVOS}
+Frente às lacunas identificadas nas plataformas existentes e às demandas de segurança das mães solo, definem-se a seguir os objetivos que orientam o desenvolvimento do EloMaterno.
 
 \subsection{OBJETIVO GERAL}
 Desenvolver uma aplicação web responsiva voltada à criação de uma rede digital de apoio para mães solo, com recursos para a doação e solicitação de itens essenciais aos primeiros anos da criança (como móveis, enxovais, fórmulas e fraldas) e um fórum seguro para troca de experiências e dúvidas sobre a maternidade, focado na proteção da privacidade das usuárias.
 
 \subsection{OBJETIVOS ESPECÍFICOS}
 \begin{itemize}
-    \item Estruturar a API e o aplicativo no padrão de Arquitetura Hexagonal (\textit{Ports and Adapters}) para separar as regras de negócio do banco de dados e da interface;
-    \item Construir o fórum comunitário com suporte à criação de tópicos por categoria, envio de dúvidas e respostas de mães solo e voluntários, com especialistas identificados;
+    \item Estruturar a API REST em Arquitetura Hexagonal (\textit{Ports and Adapters}), isolando as regras de negócio do banco de dados e dos frameworks web;
+    \item Construir o fórum comunitário com suporte à criação de tópicos por categoria, envio de dúvidas e respostas entre mães solo, prevendo identificação visual para eventuais profissionais voluntários;
     \item Implementar a Vitrine de Doações e Pedidos de Ajuda com busca de itens infantis por estado, município e bairro;
     \item Implementar mecanismo de proteção de dados pessoais: bloqueio automático de telefone e CPF em publicações abertas e exclusão de conta com anonimização;
-    \item Criar o mecanismo de aceite seguro para a liberação do contato via WhatsApp;
-    \item Testar as rotas da API e as telas principais com testes automatizados de unidade e integração.
+    \item Criar o mecanismo de aceite seguro para a liberação do contato via WhatsApp, conforme definido na Seção~\ref{sec:requisitos};
+    \item Implementar o bloqueio de perfis e o registro de denúncias com análise pelo administrador
+    \item Validar a API com testes automatizados de unidade, arquitetura e integração, e a interface com inspeção de responsividade e acessibilidade.
+    \item Publicar o MVP em infraestrutura gratuita
 \end{itemize}

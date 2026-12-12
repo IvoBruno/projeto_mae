@@ -21,7 +21,7 @@ Fonte principal: [README §2, §6, §7, §8](../../README.md) e deliberações d
 
 | ID | Requisito | Prioridade | Origem / Decisão | ADR |
 | :-- | :-- | :-- | :-- | :-- |
-| **RF-07** | Listar tópicos com paginação e filtro por categoria (`DUVIDAS`, `DESABAFO`, `DICAS`, `JURIDICO`), destacando visualmente autores voluntários com badge *"Voluntário(a) da Rede"*. | Must | README §8; [Q-08](../../outros/historico-deliberacoes.md) | [0001](../adr/0001-arquitetura-desacoplada-spa-api-rest.md) |
+| **RF-07** | Listar tópicos com paginação e filtro por categoria (`DUVIDAS`, `DESABAFO`, `DICAS`), destacando visualmente autores voluntários com badge *"Voluntário(a) da Rede"*. | Must | README §8; [Q-08](../../outros/historico-deliberacoes.md) | [0001](../adr/0001-arquitetura-desacoplada-spa-api-rest.md) |
 | **RF-08** | Usuária autenticada pode criar tópico (título, conteúdo, categoria) por meio de modal interativo. | Must | README §8 | — |
 | **RF-09** | Exibir detalhe do tópico com seus comentários em ordem cronológica de publicação. | Must | README §8 | — |
 | **RF-10** | Usuária autenticada pode comentar em um tópico. A interface deve atualizar a lista instantaneamente de forma otimista, contando com botão "Atualizar respostas" e refetch suave periódico. | Must | README §8; [Q-03](../../outros/historico-deliberacoes.md) | — |
