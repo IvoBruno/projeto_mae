@@ -1,0 +1,124 @@
+\begin{figure}[H]
+\centering
+\singlespacing
+\caption{Diagrama de Casos de Uso do MVP EloMaterno}
+\label{fig:casos_de_uso}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\sffamily\footnotesize,
+    >=Latex,
+    uc/.style={
+        ellipse, draw=blue!65!black, line width=0.8pt, fill=white,
+        minimum width=4.05cm, minimum height=1.22cm, align=center, inner sep=3pt
+    },
+    ucpriv/.style={
+        ellipse, draw=orange!65!black, line width=0.85pt, fill=orange!6,
+        minimum width=4.05cm, minimum height=1.22cm, align=center, inner sep=3pt
+    },
+    assoc/.style={-, line width=0.75pt, draw=black!75},
+    dep/.style={->, dashed, line width=0.75pt, draw=orange!60!black},
+    ste/.style={font=\sffamily\scriptsize\itshape, text=orange!55!black, fill=blue!3, inner sep=1.5pt}
+]
+
+% Helper macro for UML stickman actor
+\newcommand{\stickman}[4]{% #1=name, #2=x, #3=y, #4=label
+    \coordinate (#1) at (#2, #3);
+    \draw[line width=0.85pt, draw=black!80, fill=white] (#2, #3+0.58) circle (0.24);
+    \draw[line width=0.85pt, draw=black!80] (#2, #3+0.34) -- (#2, #3-0.25);
+    \draw[line width=0.85pt, draw=black!80] (#2-0.32, #3+0.12) -- (#2+0.32, #3+0.12);
+    \draw[line width=0.85pt, draw=black!80] (#2, #3-0.25) -- (#2-0.26, #3-0.68);
+    \draw[line width=0.85pt, draw=black!80] (#2, #3-0.25) -- (#2+0.26, #3-0.68);
+    \node[font=\sffamily\bfseries\scriptsize, align=center, anchor=north] at (#2, #3-0.74) {#4};
+}
+
+% --- System Boundary ---
+\filldraw[fill=blue!3, draw=blue!55!black, line width=1.1pt, rounded corners=4pt]
+    (-5.85, -5.85) rectangle (5.85, 5.25);
+
+\node[font=\sffamily\bfseries\small, text=blue!65!black] at (0, 4.88)
+    {Sistema EloMaterno (MVP)};
+
+% --- Actors (Outside System Boundary) ---
+\stickman{mae}{-8.15}{2.30}{Mãe Solo\\[-1pt]{\normalfont\scriptsize\texttt{MAE\_SOLO}}}
+\stickman{vol}{-8.15}{-2.05}{Voluntário\\[-1pt]{\normalfont\scriptsize\texttt{VOLUNTARIO}}}
+\stickman{doa}{8.15}{2.30}{Doador\\[-1pt]{\normalfont\scriptsize\texttt{DOADOR}}}
+\stickman{adm}{8.15}{-3.45}{Administrador\\[-1pt]{\normalfont\scriptsize\texttt{ADMIN}}}
+
+% --- Use Cases (Inside Boundary) ---
+\node[uc] (uc1) at (0, 3.85)
+    {Cadastrar conta (CEP)\\[-1pt]e autenticar \texttt{(RF01)}};
+
+\node[uc] (uc2) at (-2.95, 2.15)
+    {Solicitar item e criar\\[-1pt]pedido \texttt{(RF04, RF05)}};
+
+\node[uc] (uc3) at (2.95, 2.15)
+    {Anunciar item sem\\[-1pt]metadados \texttt{(RF04)}};
+
+\node[ucpriv] (uc9) at (-2.95, 0.25)
+    {Registrar consentimento\\[-1pt]\texttt{(RF09)}};
+
+\node[uc] (uc4) at (2.95, 0.25)
+    {Aprovar \textit{match}, liberar\\[-1pt]\texttt{wa.me} e concluir \texttt{(RF06)}};
+
+\node[uc] (uc5) at (-2.95, -1.65)
+    {Publicar e responder\\[-1pt]no fórum \texttt{(RF02)}};
+
+\node[ucpriv] (uc6) at (2.95, -1.65)
+    {Validar texto \texttt{@SemPII}\\[-1pt]\texttt{(RF03)}};
+
+\node[ucpriv] (uc8) at (-2.95, -3.45)
+    {Bloquear perfil e\\[-1pt]denunciar \texttt{(RF08)}};
+
+\node[ucpriv] (uc10) at (2.95, -3.45)
+    {Moderar endereços e\\[-1pt]banir contas \texttt{(RF03, RF08)}};
+
+\node[ucpriv] (uc7) at (0, -4.95)
+    {Encerrar conta e anonimizar\\[-1pt]dados \texttt{(RF07)}};
+
+% --- Actor Associations (routed cleanly clear of actor labels) ---
+% Mae Solo (exit at x = -7.45)
+\draw[assoc] (-7.45, 2.60) -- (uc1.west);
+\draw[assoc] (-7.45, 2.35) -- (uc2.west);
+\draw[assoc] (-7.45, 2.10) -- (-6.30, 1.35) -| (0.20, 1.18) -- (uc4.north west);
+\draw[assoc] (-7.45, 1.90) -- (-6.60, 0.15) -- (uc5.north west);
+\draw[assoc] (-7.45, 1.70) -- (-6.80, -2.65) -- (uc8.west);
+\draw[assoc] (-7.45, 1.50) -- (-7.00, -4.95) -- (uc7.west);
+
+% Voluntario (exit at x = -7.35)
+\draw[assoc] (-7.35, -1.75) -- (-6.40, -0.45) |- ([yshift=-4pt]uc1.south west);
+\draw[assoc] (-7.35, -2.05) -- (uc5.west);
+\draw[assoc] (-7.35, -2.35) -- (-6.50, -4.68) -- ([yshift=4pt]uc7.west);
+
+% Doador (exit at x = +7.45)
+\draw[assoc] (7.45, 2.60) -- (uc1.east);
+\draw[assoc] (7.45, 2.30) -- (uc3.east);
+\draw[assoc] (7.45, 2.00) -- (uc4.east);
+\draw[assoc] (7.45, 1.70) -- (6.65, -4.95) -- (uc7.east);
+
+% Administrador (exit at x = +7.35)
+\draw[assoc] (7.35, -3.45) -- (uc10.east);
+
+% --- Include / Extend Relationships ---
+\draw[dep] (uc5.east) -- node[ste, above] {$\ll$include$\gg$} (uc6.west);
+\draw[dep] (uc9.north) -- node[ste, right] {$\ll$extend$\gg$} (uc2.south);
+\draw[dep] (uc9.south) -- node[ste, right] {$\ll$extend$\gg$} (uc5.north);
+
+% --- Legend Bar ---
+\draw[assoc] (-7.15, -6.35) -- (-6.25, -6.35);
+\node[anchor=west, font=\sffamily\scriptsize, text=black!80] at (-6.10, -6.35)
+    {Participação de perfil};
+
+\draw[dep] (-2.45, -6.35) -- (-1.55, -6.35);
+\node[anchor=west, font=\sffamily\scriptsize, text=black!80] at (-1.40, -6.35)
+    {Dependência (\textit{include} / \textit{extend})};
+
+\draw[orange!65!black, fill=orange!6, line width=0.8pt] (2.95, -6.50) rectangle (3.50, -6.20);
+\node[anchor=west, font=\sffamily\scriptsize, text=black!80] at (3.63, -6.35)
+    {Trava de privacidade e LGPD};
+
+\end{tikzpicture}%
+}
+\vspace{0.15cm}
+
+{\small Fonte: autor (2026).}
+\end{figure}

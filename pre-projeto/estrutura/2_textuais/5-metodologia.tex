@@ -4,55 +4,64 @@ Com base no recorte social, arquitetural e jurídico estabelecido na Seção 4, 
 \subsection{Classificação e Enquadramento Metodológico}
 Trata-se de uma pesquisa aplicada de natureza tecnológica \cite{wazlawick2014}, cujo resultado é um artefato de software desenvolvido a partir de um problema real. O trabalho também assume caráter exploratório \cite{gil2017}, pois investiga o contexto socioeconômico da maternidade solo, com atenção especial à realidade de Parnaíba, no Piauí, e as exigências de proteção de dados pessoais para projetar e construir um produto mínimo viável (MVP) funcional.
 
-Quanto à abordagem, o projeto combina uma etapa qualitativa e outra quantitativa. Na frente qualitativa, os requisitos funcionais e não funcionais apresentados na Seção 5.3 foram levantados a partir de três fontes principais: a revisão bibliográfica sobre as demandas emocionais, materiais e de segurança relatadas por mães solo na literatura recente \cite{brito2022, araujo2025, sousa2025}; a análise documental da LGPD e de engenharia de requisitos voltada à privacidade \cite{brasil2018, moura2024}; e o estudo comparativo das funcionalidades e limitações das plataformas similares avaliadas na Seção 2, além do sistema de doações descrito por \textcite{santos2026}. Por não envolver aplicação de questionários ou entrevistas diretas com mães, que constituem um público em situação de vulnerabilidade cuja abordagem exigiria submissão prévia ao Comitê de Ética em Pesquisa (Resolução CNS nº 510/2016), o levantamento apoia-se integralmente em fontes secundárias e técnicas. Já a frente quantitativa concentra-se na validação do software construído, medindo indicadores objetivos como o tempo de resposta das rotas da API sob carga e o percentual de cobertura dos testes automatizados.
+Quanto à abordagem, o projeto combina uma etapa qualitativa e outra quantitativa. Na frente qualitativa, os requisitos funcionais e não funcionais apresentados na Seção 5.3 foram levantados a partir de três fontes principais: a revisão bibliográfica sobre as demandas emocionais, materiais e de segurança relatadas por mães solo na literatura recente \cite{brito2022, araujo2025, sousa2025}; a análise documental da LGPD e de engenharia de requisitos voltada à privacidade \cite{brasil2018, moura2024}; e o estudo comparativo das funcionalidades e limitações das plataformas similares avaliadas na Seção 2, além do sistema de doações descrito por \textcite{santos2026}. Por não envolver aplicação de questionários ou entrevistas diretas com mães, que constituem um público em situação de vulnerabilidade cuja abordagem exigiria submissão prévia ao Comitê de Ética em Pesquisa (Resolução CNS nº 510/2016), o levantamento apoia-se integralmente em fontes secundárias e técnicas. Para não encerrar o trabalho sem evidência de uso da interface, a avaliação de usabilidade no TCC 2 será conduzida por métodos de inspeção que dispensam a participação direta das mães: avaliação heurística com três a cinco avaliadores da área de computação \cite{nielsen1994} e percurso cognitivo apoiado em personas construídas a partir da Seção 4. Já a frente quantitativa concentra-se na validação do software construído, medindo indicadores objetivos como o tempo de resposta das rotas da API sob carga e o percentual de cobertura dos testes automatizados.
 
 \subsection{Ciclo de Desenvolvimento Ágil Adaptado (6 Sprints Quinzenais)}
 Para conduzir a construção desse artefato por um único autor, sem a divisão de papéis de equipe prevista no Scrum tradicional, será adotado um processo iterativo inspirado em Scrum e Kanban, mantendo práticas compatíveis com o trabalho individual: \textit{backlog} priorizado, \textit{sprints} de duas semanas, controle visual de tarefas em quadro Kanban no GitHub Projects e revisão quinzenal das entregas com o orientador. Ao todo, o cronograma de implementação será dividido em 6 \textit{sprints} quinzenais (12 semanas de codificação), organizadas da seguinte forma:
 
 \begin{itemize}
-    \item \textit{Sprint 1}: Estrutura base em Arquitetura Hexagonal, banco de dados, cadastro com CEP e login (JWT).
-    \item \textit{Sprint 2}: Fórum comunitário (tópicos, respostas e bloqueio automático de telefone/CPF em postagens abertas).
-    \item \textit{Sprint 3}: Vitrine de doações de itens infantis com fotos e filtro por estado, cidade e bairro.
-    \item \textit{Sprint 4}: Mural de pedidos de ajuda para mães solo.
-    \item \textit{Sprint 5}: Fluxo de conexão da doação e redirecionamento para o WhatsApp. Anonimização e exclusão de dados.
-    \item \textit{Sprint 6}: Testes automatizados finais, ajustes de desempenho e publicação em nuvem gratuita.
+    \item \textit{Sprint 1}: Estrutura base em Arquitetura Hexagonal, banco de dados, cadastro por perfil com CEP e login (JWT) (\texttt{RF01}).
+    \item \textit{Sprint 2}: Fórum comunitário (\texttt{RF02}), bloqueio automático de telefone/CPF (\texttt{RF03}), termo de consentimento no primeiro desabafo (\texttt{RF09}), bloqueio preventivo e denúncia de usuários (\texttt{RF08}) e painel administrativo mínimo para moderação manual de endereços e banimento (\texttt{RF03}, \texttt{RF08}).
+    \item \textit{Sprint 3}: Vitrine de doações de itens infantis com fotos sem metadados e filtro por estado, cidade, bairro e zona (\texttt{RF04}).
+    \item \textit{Sprint 4}: Mural de pedidos de ajuda por urgência (\texttt{RF05}) e aplicação do termo de consentimento em pedidos que envolvam criança (\texttt{RF09}).
+    \item \textit{Sprint 5}: Fluxo seguro de conexão da doação, redirecionamento para o WhatsApp e notificações (\texttt{RF06}), além da anonimização e exclusão de dados (\texttt{RF07}).
+    \item \textit{Sprint 6}: Testes automatizados finais, avaliação heurística e percurso cognitivo, ajustes de desempenho e publicação em nuvem gratuita.
 \end{itemize}
 
 \subsection{Levantamento Preliminar de Requisitos (RFs e RNFs)}
 \label{sec:requisitos}
-As entregas distribuídas nessas seis \textit{sprints} desdobram-se em um conjunto enxuto de requisitos levantados a partir da base teórica, priorizando os dois eixos centrais da aplicação: apoio informativo e emocional e acesso a itens infantis (Tabela~\ref{tab:rf}).
+As entregas distribuídas nessas seis \textit{sprints} desdobram-se em um conjunto enxuto de requisitos levantados a partir da base teórica e normativa, priorizando os dois eixos centrais da aplicação (apoio informativo e emocional e acesso a itens infantis) com indicação da origem e da prioridade de cada item.
+
+Como o desenvolvimento será conduzido por um único autor em 12 semanas, esses requisitos foram classificados pelo método MoSCoW (\textit{Must}, \textit{Should}, \textit{Could} e \textit{Won't}) para proteger a entrega do núcleo funcional e das exigências da LGPD caso o cronograma aperte. Na ordem de corte, saem primeiro os recursos \textit{Could} internos aos requisitos: as notificações \textit{push} e por e-mail (\texttt{RF06}), substituíveis pela consulta de status na tela, e o \textit{badge} de registro profissional (\texttt{RF01} e \texttt{RF02}), que não impede o funcionamento do fórum. Persistindo restrição de tempo, o corte avança sobre os itens \textit{Should}, adiando o Mural de Pedidos (\texttt{RF05}), já que a Vitrine (\texttt{RF04}) cobre a intermediação de enxovais, e restringindo o \texttt{RF08} ao bloqueio imediato entre contas sem fila administrativa. Os itens \textit{Must} (\texttt{RF01} a \texttt{RF04}, o núcleo seguro do \texttt{RF06}, \texttt{RF07} e \texttt{RF09}) permanecem preservados, enquanto chat em tempo real, rastreamento por GPS e aplicativo nativo figuram como \textit{Won't} fora do MVP (Tabela~\ref{tab:rf}).
 
 \begin{table}[H]
 \centering
 \singlespacing
 \caption{Requisitos Funcionais (RF) do MVP EloMaterno}
 \label{tab:rf}
-\small
-\begin{tabular}{p{0.9cm}p{3.6cm}p{10.2cm}}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{1.25cm}p{2.4cm}p{7.7cm}p{3.45cm}}
 \toprule
-\textbf{Código} & \textbf{Requisito} & \textbf{Descrição} \\
+\textbf{Código / \newline Prior.} & \textbf{Requisito} & \textbf{Descrição} & \textbf{Origem} \\
 \midrule
-RF01 & Cadastro e Autenticação por Perfil & Permitir o registro e o login por perfil (\texttt{MAE\_SOLO}, \texttt{DOADOR}, \texttt{VOLUNTARIO}, \texttt{ADMIN}), com registro profissional opcional (como OAB, COREN ou CRP) para voluntários. O CEP preenche automaticamente Estado, Município, Bairro e Zona (\texttt{LESTE}, \texttt{NORTE}, \texttt{OESTE}, \texttt{SUL}, \texttt{CENTRO}, \texttt{RURAL} ou em branco), sendo descartado sem salvar logradouro. \\
-\addlinespace[3pt]
-RF02 & Fórum Comunitário Categorizado & Permitir a criação de tópicos e comentários por categorias (\texttt{DUVIDAS}, \texttt{DESABAFO}, \texttt{DICAS}), com identificação visual para voluntários e \textit{badge} da área específica aos que informarem registro profissional. \\
-\addlinespace[3pt]
-RF03 & Bloqueio de Dados Sensíveis & Validar o texto de tópicos e comentários para impedir a publicação acidental de números de telefone ou CPFs (retorno HTTP 422). Endereços residenciais passam por moderação manual. \\
-\addlinespace[3pt]
-RF04 & Vitrine Colaborativa de Enxovais & Permitir o cadastro, a listagem e a filtragem de itens infantis para doação por categoria, estado de conservação, Estado, Município, Bairro e Zona, com envio de foto. Arquivos de fotos deverão ter os metadados excluídos antes do envio ao armazenamento. \\
-\addlinespace[3pt]
-RF05 & Mural de Pedidos de Ajuda & Permitir que mães solo publiquem demandas materiais classificadas por nível de urgência (\texttt{BAIXA}, \texttt{MEDIA}, \texttt{ALTA}) e que doadores filtrem esses pedidos por recorte territorial. \\
-\addlinespace[3pt]
-RF06 & Match de Doação & Gerenciar as solicitações (\texttt{SOLICITADO}, \texttt{ANUNCIADO}, \texttt{EM\_NEGOCIACAO}, \texttt{CONCLUIDO}, \texttt{CANCELADO}), liberar o link do WhatsApp (\texttt{wa.me}) em fluxo seguro e enviar notificações \textit{push} ou por e-mail a cada mudança de status (detalhados na Tabela~\ref{tab:status}). \\
-\addlinespace[3pt]
-RF07 & Exclusão Lógica e Anonimização & Permitir que a usuária encerre sua conta a qualquer momento, aplicando exclusão lógica e anonimização de seus dados pessoais identificáveis. \\
-\addlinespace[3pt]
-RF08 & Denúncia e Bloqueio Preventivo de Usuários & Permitir que a usuária bloqueie imediatamente qualquer perfil suspeito (como ex-companheiros mal-intencionados), ocultando suas postagens, pedidos e solicitações de doação para a conta bloqueada, além de registrar denúncia para análise e banimento pelo perfil \texttt{ADMIN}. \\
+RF01 \newline \textit{Must} & Cadastro e Autenticação por Perfil & Permitir o registro e o login por perfil (\texttt{MAE\_SOLO}, \texttt{DOADOR}, \texttt{VOLUNTARIO}, \texttt{ADMIN}), com registro profissional opcional (como OAB, COREN ou CRP) para voluntários. O CEP preenche automaticamente Estado, Município, Bairro e Zona (\texttt{LESTE}, \texttt{NORTE}, \texttt{OESTE}, \texttt{SUL}, \texttt{CENTRO}, \texttt{RURAL} ou em branco), sendo descartado sem salvar logradouro. & \textcite[art. 6º, III]{brasil2018}; \textcite{cavoukian2009}; Seção 2 \\
+\addlinespace[2pt]
+RF02 \newline \textit{Must} & Fórum Comunitário Categorizado & Permitir a criação de tópicos e comentários por categorias (\texttt{DUVIDAS}, \texttt{DESABAFO}, \texttt{DICAS}), com identificação visual para voluntários e \textit{badge} da área específica aos que informarem registro profissional. & \textcite[692, 694]{brito2022}; \textcite[6]{araujo2025} \\
+\addlinespace[2pt]
+RF03 \newline \textit{Must} & Bloqueio de Dados Sensíveis & Validar o texto de tópicos e comentários para impedir a publicação acidental de números de telefone ou CPFs (retorno HTTP 422). Endereços residenciais passam por moderação manual. & \textcite[art. 46, \S~2º]{brasil2018}; \textcite[3-4]{moura2024} \\
+\addlinespace[2pt]
+RF04 \newline \textit{Must} & Vitrine Colaborativa de Enxovais & Permitir o cadastro, a listagem e a filtragem de itens infantis para doação por categoria, estado de conservação, Estado, Município, Bairro e Zona, com envio de foto. Arquivos de fotos deverão ter os metadados excluídos antes do envio ao armazenamento. & \textcite[9]{araujo2025}; \textcite[22]{sousa2025}; \textcite{cavoukian2009} \\
+\addlinespace[2pt]
+RF05 \newline \textit{Should} & Mural de Pedidos de Ajuda & Permitir que mães solo publiquem demandas materiais classificadas por nível de urgência (\texttt{BAIXA}, \texttt{MEDIA}, \texttt{ALTA}) e que doadores filtrem esses pedidos por recorte territorial. & \textcite[184, 191]{santos2026}; \textcite[9]{araujo2025} \\
+\addlinespace[2pt]
+RF06 \newline \textit{Must} & Match de Doação & Gerenciar as solicitações (\texttt{SOLICITADO}, \texttt{ANUNCIADO}, \texttt{EM\_NEGOCIACAO}, \texttt{CONCLUIDO}, \texttt{CANCELADO}), liberar o link do WhatsApp (\texttt{wa.me}) em fluxo seguro e enviar notificações \textit{push} ou por e-mail a cada mudança de status (detalhados na Tabela~\ref{tab:status}). & \textcite[178]{santos2026}; \textcite{cavoukian2009}; \textcite[11]{araujo2025} \\
+\addlinespace[2pt]
+RF07 \newline \textit{Must} & Exclusão Lógica e Anonimização & Permitir encerrar a conta a qualquer momento. Nome, e-mail, telefone e \textit{hash} da senha são sobrescritos de forma irreversível; o registro permanece como ``Usuária removida'' para manter a integridade de tópicos e \textit{matches}. Nas cópias automáticas do banco (Neon), o histórico rotativo expira ao fim da janela de retenção do plano gratuito (6 horas). & \textcite[art. 18]{brasil2018}; \textcite[3-4]{moura2024} \\
+\addlinespace[2pt]
+RF08 \newline \textit{Should} & Denúncia e Bloqueio Preventivo de Usuários & Permitir que a usuária bloqueie imediatamente qualquer perfil suspeito (como ex-companheiros mal-intencionados), ocultando suas postagens, pedidos e solicitações de doação para a conta bloqueada, além de registrar denúncia para análise e banimento pelo perfil \texttt{ADMIN}. & \textcite[11]{araujo2025}; \textcite{cavoukian2009} \\
+\addlinespace[2pt]
+RF09 \newline \textit{Must} & Registro de Consentimento & Exibir termo específico antes da primeira publicação na categoria \texttt{DESABAFO} e do primeiro pedido que envolva criança, registrando data, versão do termo e aceite da usuária. & \textcite[art. 5º, II; art. 11, I; art. 14, \S~1º]{brasil2018} \\
 \bottomrule
 \end{tabular}
 \vspace{0.1cm}
 
 {\small Fonte: autor (2026).}
 \end{table}
+
+Para sintetizar como os quatro perfis de acesso interagem com essas funcionalidades e com as travas de privacidade, a Figura~\ref{fig:casos_de_uso} reúne os casos de uso do MVP.
+
+\input{estrutura/2_textuais/fig_casos_de_uso}
 
 Para colocar em prática o fluxo seguro citado no \texttt{RF06}, o sistema parte do cuidado de nunca exibir o telefone da mãe beneficiária na plataforma. Ela nem precisa informar WhatsApp no cadastro se for apenas pedir ou receber doações. Quando a ajuda começa pelo Mural de Pedidos (\texttt{RF05}), o processo é direto: o doador escolhe a solicitação que deseja atender, informa seu número ao confirmar e o sistema gera o link \texttt{wa.me} visível somente para a autora daquele pedido. Já na Vitrine de Enxovais (\texttt{RF04}), existe uma aprovação antes disso. Essa etapa evita tanto que o anunciante receba dezenas de mensagens ao mesmo tempo quanto que ex-companheiros ou terceiros mal-intencionados publiquem anúncios falsos como isca para descobrir o número das usuárias. Por conta disso, a mãe primeiro demonstra interesse mostrando apenas seu nome ou apelido e bairro, e só depois que o doador aceita atendê-la é que o anúncio trava novas solicitações e libera o WhatsApp dele para ela. Nos dois casos, quem abre o link é sempre a mãe. Antes de sair para o WhatsApp, um aviso rápido na tela lembra de checar o perfil antes de mandar a primeira mensagem, não informar o endereço de casa e marcar a entrega em locais públicos movimentados ou pontos de apoio como o CRAS, seguindo os status da Tabela~\ref{tab:status}.
 
@@ -79,6 +88,10 @@ Para colocar em prática o fluxo seguro citado no \texttt{RF06}, o sistema parte
 
 {\small Fonte: autor (2026).}
 \end{table}
+
+A sequência completa dessas interações nos caminhos da Vitrine de Enxovais e do Mural de Pedidos, destacando o momento exato em que o link do WhatsApp é liberado e os bloqueios de segurança, está detalhada na Figura~\ref{fig:sequencia_match}.
+
+\input{estrutura/2_textuais/fig_sequencia_match}
 
 Ao elaborar os requisitos não-funcionais, deve-se manter em mente que o público-alvo da aplicação engloba mulheres em situações de vulnerabilidade financeira, costumando usar celulares de entrada, o que norteia decisões como layout \textit{mobile-first} e compressão de fotos para evitar consumo excessivo de pacotes de dados móveis (Tabela~\ref{tab:rnf}).
 
@@ -156,12 +169,18 @@ Na organização interna do \textit{back-end}, as entidades centrais do negócio
 
 Dois elementos desse desenho concentram as travas de privacidade que serão cobradas mais adiante nos testes. O primeiro é a entidade \texttt{MatchDoacao}. Em vez de tratar o controle da entrega dentro do próprio anúncio, essa classe registra separadamente cada tentativa de combinação entre doador e mãe, guarda os status da Tabela~\ref{tab:status} e impede a geração do link \texttt{wa.me} fora da fase \texttt{EM\_NEGOCIACAO}. Já o segundo é a anotação customizada \texttt{@SemPII}, criada para marcar títulos, relatos e comentários recebidos pela aplicação e disparar uma checagem por expressões regulares que devolve erro HTTP 422 sempre que encontra padrões de CPF ou telefone no texto.
 
+No plano de persistência, o modelo conceitual de dados materializa as regras de minimização territorial e conformidade com a LGPD ao excluir logradouros da entidade \texttt{USUARIO}, isolar aceites de termos e denúncias e preservar as chaves estrangeiras após a anonimização de conta (Figura~\ref{fig:der}).
+
+\input{estrutura/2_textuais/fig_der}
+
 \subsection{Procedimentos de Teste e Garantia da Qualidade}
 Definir uma boa arquitetura no papel não garante, por si só, que o software final estará livre de falhas. Por esse motivo, os testes e a validação do EloMaterno foram pensados para caminhar junto com cada uma das seis \textit{sprints}, cuidando para que eventuais descuidos durante a codificação não quebrem o isolamento entre as camadas nem deixem vazar dados pessoais das usuárias.
 
 Dentro do \textit{back-end}, esse trabalho de verificação será dividido em duas partes. Na primeira, será utilizado o JUnit 5 para testar separadamente as regras de negócio do domínio, como a máquina de estados de \texttt{MatchDoacao} e o bloqueio de telefones e CPFs via \texttt{@SemPII}, junto com o ArchUnit, que conferirá se nenhuma classe de tela ou de banco invada o pacote de domínio da Arquitetura Hexagonal. Para evitar falhas na calibragem do filtro, será montada uma bateria de 100 frases de teste, sendo metade com dados pessoais disfarçados e metade com relatos comuns que trazem números inofensivos, como idades de filhos, medindo assim os falsos positivos, os falsos negativos e a taxa de acerto. Já na segunda parte, o foco irá para as rotas da API REST. Nessa etapa será seguida a lógica apontada por \textcite{banias2021}, enviando ao servidor tanto requisições normais quanto dados propositalmente errados e tentativas de acesso indevido, para conferir os códigos HTTP de erro e garantir que o telefone nunca vaze antes da fase \texttt{EM\_NEGOCIACAO} nem seja exposto a outra usuária.
 
-Por último, a sexta \textit{sprint} será reservada para avaliar o comportamento do sistema sob uso mais intenso e em telas de celular antes da publicação em nuvem. Nessa etapa, a ferramenta k6 será usada para simular vários acessos ao mesmo tempo nas listagens da vitrine e do fórum, buscando manter o tempo de resposta abaixo de 300 milissegundos, ao passo que a interface passará por testes em resoluções móveis (a partir de 360 px) e de contraste visual baseados na WCAG 2.1, tanto via Lighthouse quanto manualmente para navegação via teclado e com leitor de tela (TalkBack) (Tabela~\ref{tab:testes}).
+Por último, a sexta \textit{sprint} será reservada para avaliar o comportamento do sistema sob uso mais intenso e em telas de celular antes da publicação em nuvem. Nessa etapa, a ferramenta k6 será usada para simular vários acessos ao mesmo tempo nas listagens da vitrine e do fórum, buscando manter o tempo de resposta abaixo de 300 milissegundos, ao passo que a interface passará por testes em resoluções móveis (a partir de 360 px) e de contraste visual baseados na WCAG 2.1, tanto via Lighthouse quanto manualmente para navegação via teclado e com leitor de tela (TalkBack).
+
+Como o público-alvo não participará de testes presenciais por questões éticas, a validação de usabilidade será complementada na sexta \textit{sprint} por duas inspeções estruturadas. Primeiro, será aplicado um percurso cognitivo sobre as tarefas centrais do MVP (cadastro por CEP, publicação no fórum, solicitação de doação e bloqueio de perfil) usando personas construídas a partir da Seção 4. Em seguida, três a cinco avaliadores da área de computação inspecionarão a interface com base nas dez heurísticas de \textcite{nielsen1994}. Cada problema encontrado receberá grau de severidade de 0 a 4 para orientar as correções antes da entrega (Tabela~\ref{tab:testes}).
 
 \begin{table}[H]
 \centering
@@ -182,6 +201,8 @@ Testes de Integração da API & Spring Boot Test / MockMvc & Rotas REST, autenti
 Ensaios de Carga e Desempenho & k6 & Consultas paginadas da Vitrine de Doações e do Fórum Comunitário com filtros territoriais & Tempo de resposta no percentil 95 inferior a 300 ms ($p95 < 300\text{ ms}$) sob carga simulada. \\
 \addlinespace
 Inspeção de Usabilidade e Acessibilidade & Chrome DevTools / Lighthouse & Telas da aplicação web em resolução móvel (\textit{mobile-first}) & Layout funcional a partir de 360 px de largura e conformidade com os critérios de contraste da WCAG 2.1 (nível AA). \\
+\addlinespace
+Avaliação Heurística e Percurso Cognitivo & 10 Heurísticas de Nielsen / Personas & Fluxos críticos do MVP (cadastro, fórum, doação e bloqueio) inspecionados por 3 a 5 avaliadores de computação com personas da Seção 4 & Relatório com problemas classificados por severidade (0 a 4) e correção de 100\% das falhas graves ou catastróficas (níveis 3 e 4). \\
 \bottomrule
 \end{tabular}
 \vspace{0.15cm}

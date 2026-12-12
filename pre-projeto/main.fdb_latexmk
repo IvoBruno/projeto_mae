@@ -1,14 +1,14 @@
 # Fdb version 4
-["biber main"] 1797096220.61999 "main.bcf" "main.bbl" "main" 1797097113.16752 0
+["biber main"] 1797099274.9507 "main.bcf" "main.bbl" "main" 1797099281.38029 0
   "bib/referencias.bib" 1797096110.09246 13291 37ed42412b3146212ea0d39c8156780b ""
-  "main.bcf" 1797097113.09812 118899 08fa41255c1a3fc3c364c0e833fa2211 "pdflatex"
+  "main.bcf" 1797099281.31423 118965 5d0f9700003a336142b9b14bfc390b0e "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1797097111.18689 "/home/ivo/Projetos/projeto_mae/pre-projeto/main.tex" "main.pdf" "main" 1797097113.16775 0
+["pdflatex"] 1797099279.44461 "/home/ivo/Projetos/projeto_mae/pre-projeto/main.tex" "main.pdf" "main" 1797099281.38059 0
   "/etc/texmf/web2c/texmf.cnf" 1793187293.44936 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/ivo/Projetos/projeto_mae/pre-projeto/main.tex" 1795558773.68765 4961 4917749f52fc6498deb255ab934b90dc ""
+  "/home/ivo/Projetos/projeto_mae/pre-projeto/main.tex" 1797097306.17304 4980 3acb4ee30d343e23c4effc1a0e65e522 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/adobe/courier/pcrb8r.tfm" 1136768653 1292 3059476c50a24578715759f22652f3d0 ""
@@ -222,6 +222,7 @@
   "/usr/share/texlive/texmf-dist/tex/latex/setspace/setspace.sty" 1670275497 22490 8cac309b79a4c53a4ffce4b1b07aead0 ""
   "/usr/share/texlive/texmf-dist/tex/latex/titlesec/titlesec.sty" 1736023606 48766 87a17a4ef312a39cd43896e34a679a56 ""
   "/usr/share/texlive/texmf-dist/tex/latex/tocloft/tocloft.sty" 1578692495 36103 3e78d14f0f4b1a30560fea5e04de805d ""
+  "/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty" 1730496337 14552 27664839421e418b87f56fa4c6f66b1a ""
   "/usr/share/texlive/texmf-dist/tex/latex/tools/indentfirst.sty" 1717359999 1618 d81d7e8646081fd4049b99a8cd8a91df ""
   "/usr/share/texlive/texmf-dist/tex/latex/url/url.sty" 1388531844 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty" 1727642399 55384 b454dec21c2d9f45ec0b793f0995b992 ""
@@ -239,9 +240,9 @@
   "estrutura/1_pre_textuais/lista_quadros_tabelas.tex" 1794492439.88016 93 1b1f854c3325a32a8b98632614c7cc81 ""
   "estrutura/1_pre_textuais/sumario.tex" 1794492439.88016 43 ae8b682ab66f35277f0baaa644efdaa4 ""
   "estrutura/2_textuais/1-introducao.tex" 1797095746.92584 1750 6533bd7a55ae4a5dee796c5eb050427b ""
-  "estrutura/2_textuais/2-justificativa.tex" 1797096989.97829 6336 3ce17374425dc8ce1304025a43df61d2 ""
+  "estrutura/2_textuais/2-justificativa.tex" 1797097306.24103 6625 0667e878ce9c5396102930ab19e68c8e ""
   "estrutura/2_textuais/3-objetivos.tex" 1797096990.04229 1800 be58f2db3a8d28932c1a114ada2777b9 ""
-  "estrutura/2_textuais/4-referencial_teórico.tex" 1797097111.02219 14554 f457ceb8843f7cf33d9edab80e58d601 ""
+  "estrutura/2_textuais/4-referencial_teórico.tex" 1797099274.78206 14699 e4629f362e023643e678b001f40f73ec ""
   "estrutura/2_textuais/5-metodologia.tex" 1797096990.16628 19913 fa654e43e3e2dae6c010cf1d7908348d ""
   "estrutura/2_textuais/6-resultados_esperados.tex" 1797096990.22628 938 9c5aa7e5f0f586b3df83bb0a58d1cb31 ""
   "estrutura/2_textuais/7-orcamento.tex" 1797096990.29028 1840 b2f9c61eb8931e1b1d682e90da4730be ""
@@ -249,14 +250,14 @@
   "estrutura/2_textuais/fig_arquitetura.tex" 1795558915.66365 7317 6351c09f17381472ea21350f13b9ca16 ""
   "estrutura/3_pos_textuais/referencias.tex" 1794593256.90701 51 5ffd5c86ad654e7a7fb688032ee4eb82 ""
   "images/ifpi_logo.jpg" 1794492439.88016 9109 c050afa8bbd57020494aea3f6b7ede19 ""
-  "main.aux" 1797097113.03813 16027 2d6c1465463c89a65420e28fa6cb6414 "pdflatex"
-  "main.bbl" 1797096221.18523 52824 563a8027cda1f4746248cdb164f36da6 "biber main"
-  "main.lof" 1797097113.10212 2042 72ecb11dd5992d7f2f6a68c9b81dd31e "pdflatex"
-  "main.lot" 1797097113.10212 3063 a507a039f15ad7fa7a0b25037179e4e4 "pdflatex"
-  "main.out" 1797097113.09812 5333 297947f97a7a26d6e592529d34053770 "pdflatex"
-  "main.run.xml" 1797097113.10212 2448 6321bda99032b63a03e12a4cbd3e2512 "pdflatex"
-  "main.tex" 1795558773.68765 4961 4917749f52fc6498deb255ab934b90dc ""
-  "main.toc" 1797097113.10212 4011 5e89be26400026c0960475b0972820bd "pdflatex"
+  "main.aux" 1797099281.25023 16211 713042ee64232867ab19b89343165c2c "pdflatex"
+  "main.bbl" 1797099275.54608 54170 d6dcf46c59c79705de42289b5b304374 "biber main"
+  "main.lof" 1797099281.31423 2042 13fd00d75172be6e3186b979572ff1d8 "pdflatex"
+  "main.lot" 1797099281.31423 3063 49ac62c6aa23e0425989ce64be5c7d3a "pdflatex"
+  "main.out" 1797099281.31423 5333 297947f97a7a26d6e592529d34053770 "pdflatex"
+  "main.run.xml" 1797099281.31423 2448 6321bda99032b63a03e12a4cbd3e2512 "pdflatex"
+  "main.tex" 1797097306.17304 4980 3acb4ee30d343e23c4effc1a0e65e522 ""
+  "main.toc" 1797099281.31423 4012 f81e2426e365f5cfd39cc2205fe68589 "pdflatex"
   (generated)
   "main.aux"
   "main.bcf"
