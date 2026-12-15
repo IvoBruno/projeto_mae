@@ -46,34 +46,34 @@
 
 % --- Use Cases (Inside Boundary) ---
 \node[uc] (uc1) at (0, 3.85)
-    {Cadastrar conta (CEP)\\[-1pt]e autenticar \texttt{(RF01)}};
+    {Cadastrar conta (CEP)\\[-1pt]e autenticar \texttt{(RF01--RF03)}};
 
 \node[uc] (uc2) at (-2.95, 2.15)
-    {Solicitar item e criar\\[-1pt]pedido \texttt{(RF04, RF05)}};
+    {Solicitar item e criar\\[-1pt]pedido \texttt{(RF06, RF07)}};
 
 \node[uc] (uc3) at (2.95, 2.15)
-    {Anunciar item sem\\[-1pt]metadados \texttt{(RF04)}};
+    {Anunciar item sem\\[-1pt]metadados \texttt{(RF06)}};
 
 \node[ucpriv] (uc9) at (-2.95, 0.25)
-    {Registrar consentimento\\[-1pt]\texttt{(RF09)}};
+    {Registrar consentimento\\[-1pt]\texttt{(RF11)}};
 
 \node[uc] (uc4) at (2.95, 0.25)
-    {Aprovar \textit{match}, liberar\\[-1pt]\texttt{wa.me} e concluir \texttt{(RF06)}};
+    {Aprovar \textit{match}, liberar\\[-1pt]\texttt{wa.me} e concluir \texttt{(RF08)}};
 
 \node[uc] (uc5) at (-2.95, -1.65)
-    {Publicar e responder\\[-1pt]no fórum \texttt{(RF02)}};
+    {Publicar e responder\\[-1pt]no fórum \texttt{(RF04)}};
 
 \node[ucpriv] (uc6) at (2.95, -1.65)
-    {Validar texto \texttt{@SemPII}\\[-1pt]\texttt{(RF03)}};
+    {Validar texto \texttt{@SemPII}\\[-1pt]\texttt{(RF05)}};
 
 \node[ucpriv] (uc8) at (-2.95, -3.45)
-    {Bloquear perfil e\\[-1pt]denunciar \texttt{(RF08)}};
+    {Bloquear perfil e\\[-1pt]denunciar \texttt{(RF10)}};
 
-\node[ucpriv] (uc10) at (2.95, -3.45)
-    {Moderar endereços e\\[-1pt]banir contas \texttt{(RF03, RF08)}};
+\node[ucpriv, minimum width=4.45cm] (uc10) at (2.95, -3.45)
+    {Moderar, banir e validar\\[-1pt]registros \texttt{(RF04, RF05, RF10)}};
 
 \node[ucpriv] (uc7) at (0, -4.95)
-    {Encerrar conta e anonimizar\\[-1pt]dados \texttt{(RF07)}};
+    {Encerrar conta e anonimizar\\[-1pt]dados \texttt{(RF09)}};
 
 % --- Actor Associations (routed cleanly clear of actor labels) ---
 % Mae Solo (exit at x = -7.45)

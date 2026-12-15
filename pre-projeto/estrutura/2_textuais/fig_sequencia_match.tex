@@ -1,7 +1,7 @@
 \begin{figure}[H]
 \centering
 \singlespacing
-\caption{Diagrama de Sequência do Fluxo Seguro de Doação (\texttt{RF06})}
+\caption{Diagrama de Sequência do Fluxo Seguro de Doação (\texttt{RF08})}
 \label{fig:sequencia_match}
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
@@ -45,11 +45,11 @@
 \node[font=\sffamily\bfseries\scriptsize, text=blue!70!black] at (-8.12, -1.07) {alt};
 
 \node[anchor=west, font=\sffamily\bfseries\scriptsize, text=blue!70!black] at (-7.10, -1.07)
-    {[Vitrine de Enxovais (\texttt{RF04}): com aprovação prévia]};
+    {[Vitrine de Enxovais (\texttt{RF06}): com aprovação prévia]};
 
 % Vitrine messages
 \draw[msg] (-6.9, -1.68) -- node[above, font=\sffamily\scriptsize] {1a. Toca ``Tenho interesse''} (-2.3, -1.68);
-\draw[msg] (-2.3, -2.22) -- node[above, font=\sffamily\scriptsize] {1b. \texttt{POST /matches} (apelido e bairro)} (2.3, -2.22);
+\draw[msg] (-2.3, -2.22) -- node[above, font=\sffamily\scriptsize] {1b. \texttt{POST /matches} (apenas apelido)} (2.3, -2.22);
 \draw[ret] (2.3, -2.76) -- node[above, font=\sffamily\scriptsize, text=black!80] {2. Notifica (\texttt{ANUNCIADO}, sem telefone)} (6.9, -2.76);
 \draw[msg] (6.9, -3.32) -- node[above, font=\sffamily\scriptsize] {3. Aceita e informa WhatsApp} (2.3, -3.32);
 \draw[msg] (2.3, -3.72) -- (2.95, -3.72) -- (2.95, -4.12) -- (2.3, -4.12);
@@ -59,7 +59,7 @@
 % Alt divider: Mural
 \draw[dashed, draw=blue!55!black, line width=0.75pt] (-8.8, -4.40) -- (8.8, -4.40);
 \node[anchor=west, font=\sffamily\bfseries\scriptsize, text=blue!70!black] at (-8.65, -4.68)
-    {[Mural de Pedidos (\texttt{RF05}): atendimento direto]};
+    {[Mural de Pedidos (\texttt{RF07}): atendimento direto]};
 
 \draw[msg] (6.9, -5.22) -- node[above, font=\sffamily\scriptsize] {1'. Atende pedido (\texttt{SOLICITADO}) + WhatsApp} (2.3, -5.22);
 \draw[msg] (2.3, -5.58) -- (2.95, -5.58) -- (2.95, -6.00) -- (2.3, -6.00);
@@ -78,10 +78,10 @@
 
 \draw[ret] (-2.3, -8.75) -- node[above, font=\sffamily\scriptsize, text=black!80] {6. Alerta de entrega segura} (-6.9, -8.75);
 \node[anchor=west, font=\sffamily\scriptsize, text=orange!55!black, fill=orange!5, inner sep=1.5pt] at (-6.75, -9.10)
-    {(conferir perfil, não informar endereço, encontro em local público ou CRAS)};
+    {(conferir perfil, privacidade no WhatsApp, sem endereço, local público/CRAS)};
 
 \draw[msg, draw=teal!65!black] (-6.9, -9.80) -- node[above, font=\sffamily\scriptsize, text=teal!65!black, fill=orange!5, inner sep=1.5pt]
-    {7. Mãe abre link \texttt{wa.me} externamente e inicia contato no WhatsApp (telefone da mãe nunca é exposto)} (6.9, -9.80);
+    {7. Mãe abre link \texttt{wa.me} externamente no WhatsApp (fora da plataforma, número fica visível ao doador)} (6.9, -9.80);
 
 % --- Closing Status Transition ---
 \draw[msg] (-6.9, -10.80) -- node[above, font=\sffamily\scriptsize] {8. Após entrega, marca \texttt{CONCLUIDO}} (-2.3, -10.80);

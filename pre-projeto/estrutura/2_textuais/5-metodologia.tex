@@ -10,11 +10,11 @@ Quanto à abordagem, o projeto combina uma etapa qualitativa e outra quantitativ
 Para conduzir a construção desse artefato por um único autor, sem a divisão de papéis de equipe prevista no Scrum tradicional, será adotado um processo iterativo inspirado em Scrum e Kanban, mantendo práticas compatíveis com o trabalho individual: \textit{backlog} priorizado, \textit{sprints} de duas semanas, controle visual de tarefas em quadro Kanban no GitHub Projects e revisão quinzenal das entregas com o orientador. Ao todo, o cronograma de implementação será dividido em 6 \textit{sprints} quinzenais (12 semanas de codificação), organizadas da seguinte forma:
 
 \begin{itemize}
-    \item \textit{Sprint 1}: Estrutura base em Arquitetura Hexagonal, banco de dados, cadastro por perfil com CEP e login (JWT) (\texttt{RF01}).
-    \item \textit{Sprint 2}: Fórum comunitário (\texttt{RF02}), bloqueio automático de telefone/CPF (\texttt{RF03}), termo de consentimento no primeiro desabafo (\texttt{RF09}), bloqueio preventivo e denúncia de usuários (\texttt{RF08}) e painel administrativo mínimo para moderação manual de endereços e banimento (\texttt{RF03}, \texttt{RF08}).
-    \item \textit{Sprint 3}: Vitrine de doações de itens infantis com fotos sem metadados e filtro por estado, cidade, bairro e zona (\texttt{RF04}).
-    \item \textit{Sprint 4}: Mural de pedidos de ajuda por urgência (\texttt{RF05}) e aplicação do termo de consentimento em pedidos que envolvam criança (\texttt{RF09}).
-    \item \textit{Sprint 5}: Fluxo seguro de conexão da doação, redirecionamento para o WhatsApp e notificações (\texttt{RF06}), além da anonimização e exclusão de dados (\texttt{RF07}).
+    \item \textit{Sprint 1}: Estrutura base em Arquitetura Hexagonal, banco de dados, cadastro por perfil, autenticação JWT e preenchimento por CEP (\texttt{RF01} a \texttt{RF03}).
+    \item \textit{Sprint 2}: Fórum comunitário (\texttt{RF04}), bloqueio automático de telefone/CPF (\texttt{RF05}), termo de consentimento no primeiro desabafo (\texttt{RF11}), bloqueio preventivo e denúncia de usuários (\texttt{RF10}) e painel administrativo mínimo para moderação manual de endereços, banimento e validação de registros profissionais (\texttt{RF04}, \texttt{RF05}, \texttt{RF10}).
+    \item \textit{Sprint 3}: Vitrine de doações de itens infantis com fotos sem metadados e filtro por estado, cidade, bairro e zona (\texttt{RF06}).
+    \item \textit{Sprint 4}: Mural de pedidos de ajuda por urgência (\texttt{RF07}) e aplicação do termo de consentimento em pedidos que envolvam criança (\texttt{RF11}).
+    \item \textit{Sprint 5}: Fluxo seguro de conexão da doação, redirecionamento para o WhatsApp e notificações (\texttt{RF08}), além da anonimização e exclusão de dados (\texttt{RF09}).
     \item \textit{Sprint 6}: Testes automatizados finais, avaliação heurística e percurso cognitivo, ajustes de desempenho e publicação em nuvem gratuita.
 \end{itemize}
 
@@ -22,48 +22,64 @@ Para conduzir a construção desse artefato por um único autor, sem a divisão 
 \label{sec:requisitos}
 As entregas distribuídas nessas seis \textit{sprints} desdobram-se em um conjunto enxuto de requisitos levantados a partir da base teórica e normativa, priorizando os dois eixos centrais da aplicação (apoio informativo e emocional e acesso a itens infantis) com indicação da origem e da prioridade de cada item.
 
-Como o desenvolvimento será conduzido por um único autor em 12 semanas, esses requisitos foram classificados pelo método MoSCoW (\textit{Must}, \textit{Should}, \textit{Could} e \textit{Won't}) para proteger a entrega do núcleo funcional e das exigências da LGPD caso o cronograma aperte. Na ordem de corte, saem primeiro os recursos \textit{Could} internos aos requisitos: as notificações \textit{push} e por e-mail (\texttt{RF06}), substituíveis pela consulta de status na tela, e o \textit{badge} de registro profissional (\texttt{RF01} e \texttt{RF02}), que não impede o funcionamento do fórum. Persistindo restrição de tempo, o corte avança sobre os itens \textit{Should}, adiando o Mural de Pedidos (\texttt{RF05}), já que a Vitrine (\texttt{RF04}) cobre a intermediação de enxovais, e restringindo o \texttt{RF08} ao bloqueio imediato entre contas sem fila administrativa. Os itens \textit{Must} (\texttt{RF01} a \texttt{RF04}, o núcleo seguro do \texttt{RF06}, \texttt{RF07} e \texttt{RF09}) permanecem preservados, enquanto chat em tempo real, rastreamento por GPS e aplicativo nativo figuram como \textit{Won't} fora do MVP (Tabela~\ref{tab:rf}).
+Como o desenvolvimento será conduzido por um único autor em 12 semanas, esses requisitos foram classificados pelo método MoSCoW (\textit{Must}, \textit{Should}, \textit{Could} e \textit{Won't}) para proteger a entrega do núcleo funcional e das exigências da LGPD caso o cronograma aperte. Na ordem de corte, saem primeiro os recursos \textit{Could} internos aos requisitos: as notificações \textit{push} e por e-mail (\texttt{RF08}), substituíveis pela consulta de status na tela, e o \textit{badge} de registro profissional (\texttt{RF01} e \texttt{RF04}), que não impede o funcionamento do fórum. Persistindo restrição de tempo, o corte avança sobre os itens \textit{Should}, adiando o Mural de Pedidos (\texttt{RF07}), já que a Vitrine (\texttt{RF06}) cobre a intermediação de enxovais, e restringindo o \texttt{RF10} ao bloqueio imediato entre contas sem fila administrativa. Os itens \textit{Must} (\texttt{RF01} a \texttt{RF06}, o núcleo seguro do \texttt{RF08}, \texttt{RF09} e \texttt{RF11}) permanecem preservados, enquanto chat em tempo real, rastreamento por GPS e aplicativo nativo figuram como \textit{Won't} fora do MVP (Tabela~\ref{tab:rf}).
 
-\begin{table}[H]
-\centering
-\singlespacing
-\caption{Requisitos Funcionais (RF) do MVP EloMaterno}
-\label{tab:rf}
+{\singlespacing
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{p{1.25cm}p{2.4cm}p{7.7cm}p{3.45cm}}
+\begin{longtable}{p{1.2cm}p{2.35cm}p{7.95cm}p{3.3cm}}
+\caption{Requisitos Funcionais (RF) do MVP EloMaterno}
+\label{tab:rf} \\
 \toprule
-\textbf{Código / \newline Prior.} & \textbf{Requisito} & \textbf{Descrição} & \textbf{Origem} \\
+\textbf{Cód. / \newline Prior.} & \textbf{Requisito} & \textbf{Descrição} & \textbf{Origem} \\
 \midrule
-RF01 \newline \textit{Must} & Cadastro e Autenticação por Perfil & Permitir o registro e o login por perfil (\texttt{MAE\_SOLO}, \texttt{DOADOR}, \texttt{VOLUNTARIO}, \texttt{ADMIN}), com registro profissional opcional (como OAB, COREN ou CRP) para voluntários. O CEP preenche automaticamente Estado, Município, Bairro e Zona (\texttt{LESTE}, \texttt{NORTE}, \texttt{OESTE}, \texttt{SUL}, \texttt{CENTRO}, \texttt{RURAL} ou em branco), sendo descartado sem salvar logradouro. & \textcite[art. 6º, III]{brasil2018}; \textcite{cavoukian2009}; Seção 2 \\
-\addlinespace[2pt]
-RF02 \newline \textit{Must} & Fórum Comunitário Categorizado & Permitir a criação de tópicos e comentários por categorias (\texttt{DUVIDAS}, \texttt{DESABAFO}, \texttt{DICAS}), com identificação visual para voluntários e \textit{badge} da área específica aos que informarem registro profissional. & \textcite[692, 694]{brito2022}; \textcite[6]{araujo2025} \\
-\addlinespace[2pt]
-RF03 \newline \textit{Must} & Bloqueio de Dados Sensíveis & Validar o texto de tópicos e comentários para impedir a publicação acidental de números de telefone ou CPFs (retorno HTTP 422). Endereços residenciais passam por moderação manual. & \textcite[art. 46, \S~2º]{brasil2018}; \textcite[3-4]{moura2024} \\
-\addlinespace[2pt]
-RF04 \newline \textit{Must} & Vitrine Colaborativa de Enxovais & Permitir o cadastro, a listagem e a filtragem de itens infantis para doação por categoria, estado de conservação, Estado, Município, Bairro e Zona, com envio de foto. Arquivos de fotos deverão ter os metadados excluídos antes do envio ao armazenamento. & \textcite[9]{araujo2025}; \textcite[22]{sousa2025}; \textcite{cavoukian2009} \\
-\addlinespace[2pt]
-RF05 \newline \textit{Should} & Mural de Pedidos de Ajuda & Permitir que mães solo publiquem demandas materiais classificadas por nível de urgência (\texttt{BAIXA}, \texttt{MEDIA}, \texttt{ALTA}) e que doadores filtrem esses pedidos por recorte territorial. & \textcite[184, 191]{santos2026}; \textcite[9]{araujo2025} \\
-\addlinespace[2pt]
-RF06 \newline \textit{Must} & Match de Doação & Gerenciar as solicitações (\texttt{SOLICITADO}, \texttt{ANUNCIADO}, \texttt{EM\_NEGOCIACAO}, \texttt{CONCLUIDO}, \texttt{CANCELADO}), liberar o link do WhatsApp (\texttt{wa.me}) em fluxo seguro e enviar notificações \textit{push} ou por e-mail a cada mudança de status (detalhados na Tabela~\ref{tab:status}). & \textcite[178]{santos2026}; \textcite{cavoukian2009}; \textcite[11]{araujo2025} \\
-\addlinespace[2pt]
-RF07 \newline \textit{Must} & Exclusão Lógica e Anonimização & Permitir encerrar a conta a qualquer momento. Nome, e-mail, telefone e \textit{hash} da senha são sobrescritos de forma irreversível; o registro permanece como ``Usuária removida'' para manter a integridade de tópicos e \textit{matches}. Nas cópias automáticas do banco (Neon), o histórico rotativo expira ao fim da janela de retenção do plano gratuito (6 horas). & \textcite[art. 18]{brasil2018}; \textcite[3-4]{moura2024} \\
-\addlinespace[2pt]
-RF08 \newline \textit{Should} & Denúncia e Bloqueio Preventivo de Usuários & Permitir que a usuária bloqueie imediatamente qualquer perfil suspeito (como ex-companheiros mal-intencionados), ocultando suas postagens, pedidos e solicitações de doação para a conta bloqueada, além de registrar denúncia para análise e banimento pelo perfil \texttt{ADMIN}. & \textcite[11]{araujo2025}; \textcite{cavoukian2009} \\
-\addlinespace[2pt]
-RF09 \newline \textit{Must} & Registro de Consentimento & Exibir termo específico antes da primeira publicação na categoria \texttt{DESABAFO} e do primeiro pedido que envolva criança, registrando data, versão do termo e aceite da usuária. & \textcite[art. 5º, II; art. 11, I; art. 14, \S~1º]{brasil2018} \\
-\bottomrule
-\end{tabular}
-\vspace{0.1cm}
+\endfirsthead
 
-{\small Fonte: autor (2026).}
-\end{table}
+\multicolumn{4}{c}{\small Tabela~\ref{tab:rf} -- Requisitos Funcionais (RF) do MVP EloMaterno (continuação)} \\[4pt]
+\toprule
+\textbf{Cód. / \newline Prior.} & \textbf{Requisito} & \textbf{Descrição} & \textbf{Origem} \\
+\midrule
+\endhead
+
+\multicolumn{4}{r}{\scriptsize\textit{(continua)}} \\
+\endfoot
+
+\bottomrule
+\addlinespace[4pt]
+\multicolumn{4}{c}{\small Fonte: autor (2026).} \\
+\endlastfoot
+
+RF01 \newline \textit{Must} & Cadastro com Escolha de Perfil & Permitir o registro de conta com nome ou apelido, e-mail, senha e escolha de perfil (\texttt{MAE\_SOLO}, \texttt{DOADOR} ou \texttt{VOLUNTARIO}), com campo opcional de registro profissional (OAB, COREN ou CRP) para voluntários. No MVP, cada conta possui um único perfil principal; o perfil \texttt{ADMIN} é atribuído internamente. & Seção 2; \textcite[art. 7º, V]{brasil2018} \\
+\addlinespace[2pt]
+RF02 \newline \textit{Must} & Autenticação e Controle de Acesso & Permitir login por e-mail e senha e restringir cada funcionalidade e rota da plataforma às permissões do perfil autenticado. & \textcite[art. 46]{brasil2018}; \textcite[3-4]{moura2024} \\
+\addlinespace[2pt]
+RF03 \newline \textit{Must} & Preenchimento de Região por CEP & Consultar o CEP informado no cadastro ou na edição da conta para preencher automaticamente Estado, Município, Bairro e Zona (\texttt{LESTE}, \texttt{NORTE}, \texttt{OESTE}, \texttt{SUL}, \texttt{CENTRO}, \texttt{RURAL} ou em branco), viabilizando a filtragem por proximidade. & Seção 2; \textcite[art. 6º, III]{brasil2018}; \textcite{cavoukian2009} \\
+\addlinespace[2pt]
+RF04 \newline \textit{Must} & Fórum Comunitário Categorizado & Permitir a criação de tópicos e comentários por categorias (\texttt{DUVIDAS}, \texttt{DESABAFO}, \texttt{DICAS}), com identificação visual para voluntários. O selo (\textit{badge}) de área profissional só é exibido depois que o \texttt{ADMIN} confere o registro no cadastro público do conselho; até lá, o perfil aparece como voluntário sem selo. & \textcite[692, 694]{brito2022}; \textcite[6]{araujo2025} \\
+\addlinespace[2pt]
+RF05 \newline \textit{Must} & Bloqueio de Dados Sensíveis & Validar o texto de tópicos e comentários para impedir a publicação acidental de números de telefone ou CPFs (retorno HTTP 422). Publicações em que o filtro detectar possível endereço ficam ocultas em fila até revisão do \texttt{ADMIN}, que aprova ou remove pelo painel de moderação. & \textcite[art. 46, \S~2º]{brasil2018}; \textcite[3-4]{moura2024} \\
+\addlinespace[2pt]
+RF06 \newline \textit{Must} & Vitrine Colaborativa de Enxovais & Permitir o cadastro, a listagem e a filtragem de itens infantis para doação por categoria, estado de conservação, Estado, Município, Bairro e Zona, com envio de foto e limite de anúncios ativos para contas recém-criadas. Arquivos de fotos deverão ter os metadados excluídos antes do envio ao armazenamento. & \textcite[9]{araujo2025}; \textcite[22]{sousa2025}; \textcite{cavoukian2009} \\
+\addlinespace[2pt]
+RF07 \newline \textit{Should} & Mural de Pedidos de Ajuda & Permitir que mães solo publiquem demandas materiais classificadas por nível de urgência (\texttt{BAIXA}, \texttt{MEDIA}, \texttt{ALTA}) e que doadores filtrem esses pedidos por recorte territorial. & \textcite[184, 191]{santos2026}; \textcite[9]{araujo2025} \\
+\addlinespace[2pt]
+RF08 \newline \textit{Must} & Match de Doação & Gerenciar as solicitações (\texttt{SOLICITADO}, \texttt{ANUNCIADO}, \texttt{EM\_NEGOCIACAO}, \texttt{CONCLUIDO}, \texttt{CANCELADO}), liberar o link do WhatsApp (\texttt{wa.me}) em fluxo seguro e enviar notificações \textit{push} ou por e-mail a cada mudança de status (detalhados na Tabela~\ref{tab:status}). & \textcite[178]{santos2026}; \textcite{cavoukian2009}; \textcite[11]{araujo2025} \\
+\addlinespace[2pt]
+RF09 \newline \textit{Must} & Exclusão Lógica e Anonimização & Permitir encerrar a conta a qualquer momento. Nome, e-mail, telefone e \textit{hash} da senha são sobrescritos de forma irreversível; o registro permanece como ``Usuária removida'' para manter a integridade de tópicos e \textit{matches}. Nas cópias automáticas do banco (Neon), o histórico rotativo expira ao fim da janela de retenção do plano gratuito (6 horas). & \textcite[art. 18]{brasil2018}; \textcite[3-4]{moura2024} \\
+\addlinespace[2pt]
+RF10 \newline \textit{Should} & Denúncia e Bloqueio Preventivo de Usuários & Permitir que a usuária bloqueie imediatamente qualquer perfil suspeito (como ex-companheiros mal-intencionados), ocultando suas postagens, pedidos e solicitações de doação para a conta bloqueada, além de registrar denúncia para análise e banimento pelo perfil \texttt{ADMIN}. & \textcite[11]{araujo2025}; \textcite{cavoukian2009} \\
+\addlinespace[2pt]
+RF11 \newline \textit{Must} & Registro de Consentimento & Exibir termo específico antes da primeira publicação na categoria \texttt{DESABAFO} e do primeiro pedido que envolva criança, registrando data, versão do termo e aceite da usuária. & \textcite[art. 5º, II; art. 11, I; art. 14, \S~1º]{brasil2018} \\
+\end{longtable}
+}
 
 Para sintetizar como os quatro perfis de acesso interagem com essas funcionalidades e com as travas de privacidade, a Figura~\ref{fig:casos_de_uso} reúne os casos de uso do MVP.
 
 \input{estrutura/2_textuais/fig_casos_de_uso}
 
-Para colocar em prática o fluxo seguro citado no \texttt{RF06}, o sistema parte do cuidado de nunca exibir o telefone da mãe beneficiária na plataforma. Ela nem precisa informar WhatsApp no cadastro se for apenas pedir ou receber doações. Quando a ajuda começa pelo Mural de Pedidos (\texttt{RF05}), o processo é direto: o doador escolhe a solicitação que deseja atender, informa seu número ao confirmar e o sistema gera o link \texttt{wa.me} visível somente para a autora daquele pedido. Já na Vitrine de Enxovais (\texttt{RF04}), existe uma aprovação antes disso. Essa etapa evita tanto que o anunciante receba dezenas de mensagens ao mesmo tempo quanto que ex-companheiros ou terceiros mal-intencionados publiquem anúncios falsos como isca para descobrir o número das usuárias. Por conta disso, a mãe primeiro demonstra interesse mostrando apenas seu nome ou apelido e bairro, e só depois que o doador aceita atendê-la é que o anúncio trava novas solicitações e libera o WhatsApp dele para ela. Nos dois casos, quem abre o link é sempre a mãe. Antes de sair para o WhatsApp, um aviso rápido na tela lembra de checar o perfil antes de mandar a primeira mensagem, não informar o endereço de casa e marcar a entrega em locais públicos movimentados ou pontos de apoio como o CRAS, seguindo os status da Tabela~\ref{tab:status}.
+Para colocar em prática o fluxo seguro citado no \texttt{RF08}, o sistema nunca solicita nem exibe o telefone da mãe beneficiária na plataforma, dispensando o cadastro de WhatsApp para quem apenas pede ou recebe doações. Quando a ajuda começa pelo Mural de Pedidos (\texttt{RF07}), o processo é direto: o doador escolhe a solicitação que deseja atender, informa seu número ao confirmar e o sistema gera o link \texttt{wa.me} visível somente para a autora daquele pedido. Já na Vitrine de Enxovais (\texttt{RF06}), existe uma aprovação prévia para evitar que o anunciante receba dezenas de contatos simultâneos e dar controle sobre qual solicitação avançará. Nessa etapa, a mãe demonstra interesse exibindo apenas o apelido (sem bairro nem telefone), e só depois que o doador aceita atendê-la o anúncio trava novas solicitações e libera o WhatsApp dele para ela. Nos dois casos, quem decide abrir o link é sempre a mãe.
+
+O fluxo impede a exposição do telefone dentro da plataforma. Ao iniciar a conversa pelo WhatsApp, porém, a mãe revela seu número ao doador, risco que não é eliminado integralmente pela aprovação na vitrine nem pelo bloqueio do \texttt{RF10}, uma vez que terceiros mal-intencionados podem criar novas contas. Para reduzir esse risco, antes da saída para o WhatsApp a tela exibirá um aviso orientando a conferência do perfil antes da primeira mensagem, o uso dos recursos de privacidade do próprio WhatsApp (como ocultar foto de perfil e visto por último para desconhecidos), a recusa em informar o endereço de casa e a entrega em locais públicos movimentados ou pontos de apoio como o CRAS. Como camadas complementares, contas recém-criadas terão limite de anúncios ativos na vitrine e permanecerá disponível o canal de bloqueio e denúncia (\texttt{RF10}), seguindo os status da Tabela~\ref{tab:status}.
 
 \begin{table}[H]
 \centering
@@ -109,7 +125,7 @@ RNF01 & Isolamento Arquitetural & Estruturar o \textit{back-end} sob Arquitetura
 \addlinespace
 RNF02 & Autenticação \textit{Stateless} e Criptografia & Gerenciar sessões via tokens JWT assinados (HS256) e armazenar senhas com algoritmo de \textit{hash} BCrypt. \\
 \addlinespace
-RNF03 & Privacidade e Minimização Territorial (LGPD) & Restringir a coleta de localização a Estado, Município, Bairro e Zona, sem retenção de rua, número residencial ou coordenadas GPS no banco de dados. \\
+RNF03 & Privacidade e Minimização Territorial (LGPD) & Restringir a localização armazenada a Estado, Município, Bairro e Zona, descartando o CEP imediatamente após a consulta e sem retenção de logradouro, número residencial ou coordenadas GPS no banco de dados. \\
 \addlinespace
 RNF04 & Desempenho de Consultas & Garantir tempo de resposta inferior a 300 ms no percentil 95 ($p95 < 300\text{ ms}$) nas listagens paginadas, utilizando índices compostos B-Tree no banco de dados. \\
 \addlinespace
@@ -167,7 +183,7 @@ Na organização interna do \textit{back-end}, as entidades centrais do negócio
 
 \input{estrutura/2_textuais/fig_arquitetura}
 
-Dois elementos desse desenho concentram as travas de privacidade que serão cobradas mais adiante nos testes. O primeiro é a entidade \texttt{MatchDoacao}. Em vez de tratar o controle da entrega dentro do próprio anúncio, essa classe registra separadamente cada tentativa de combinação entre doador e mãe, guarda os status da Tabela~\ref{tab:status} e impede a geração do link \texttt{wa.me} fora da fase \texttt{EM\_NEGOCIACAO}. Já o segundo é a anotação customizada \texttt{@SemPII}, criada para marcar títulos, relatos e comentários recebidos pela aplicação e disparar uma checagem por expressões regulares que devolve erro HTTP 422 sempre que encontra padrões de CPF ou telefone no texto.
+Dois elementos desse desenho concentram as travas de privacidade que serão cobradas mais adiante nos testes. O primeiro é a entidade \texttt{MatchDoacao}. Em vez de tratar o controle da entrega dentro do próprio anúncio, essa classe registra separadamente cada tentativa de combinação entre doador e mãe, guarda os status da Tabela~\ref{tab:status} e impede a geração do link \texttt{wa.me} fora da fase \texttt{EM\_NEGOCIACAO}. Já o segundo é a anotação customizada \texttt{@SemPII}, criada para marcar títulos, relatos e comentários recebidos pela aplicação e disparar uma checagem por expressões regulares que devolve erro HTTP 422 ao detectar padrões de CPF ou telefone e encaminha menções suspeitas de endereço residencial para revisão oculta na fila de moderação do \texttt{ADMIN}.
 
 No plano de persistência, o modelo conceitual de dados materializa as regras de minimização territorial e conformidade com a LGPD ao excluir logradouros da entidade \texttt{USUARIO}, isolar aceites de termos e denúncias e preservar as chaves estrangeiras após a anonimização de conta (Figura~\ref{fig:der}).
 

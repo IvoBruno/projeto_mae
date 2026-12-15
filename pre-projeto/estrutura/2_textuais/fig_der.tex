@@ -32,14 +32,14 @@
 
 % --- Entities ---
 % Top Row (LGPD & Safety)
-\entitybox{cons}{-3.70}{4.25}{4.85cm}{orange!65!black}{REGISTRO\_CONSENTIMENTO (RF09)}{%
+\entitybox{cons}{-3.70}{4.25}{4.85cm}{orange!65!black}{REGISTRO\_CONSENTIMENTO (RF11)}{%
     \textbf{PK} \texttt{id}\\
     \textbf{FK} \texttt{usuario\_id}\\
     \texttt{escopo} (\texttt{DESABAFO} $\mid$ \texttt{CRIANCA})\\
     \texttt{versao\_termo}, \texttt{aceito\_em}%
 }
 
-\entitybox{bloq}{3.70}{4.25}{4.95cm}{orange!65!black}{BLOQUEIO\_DENUNCIA (RF08)}{%
+\entitybox{bloq}{3.70}{4.25}{4.95cm}{orange!65!black}{BLOQUEIO\_DENUNCIA (RF10)}{%
     \textbf{PK} \texttt{id}\\
     \textbf{FK} \texttt{denunciante\_id}, \texttt{denunciado\_id}\\
     \texttt{bloqueado}, \texttt{motivo}\\
@@ -47,17 +47,17 @@
 }
 
 % Center Entity (Usuario)
-\entitybox{usr}{0}{0.10}{5.15cm}{blue!65!black}{USUARIO (RF01, RF07)}{%
+\entitybox{usr}{0}{0.10}{5.15cm}{blue!65!black}{USUARIO (RF01--RF03, RF09)}{%
     \textbf{PK} \texttt{id}\\
     \texttt{nome\_ou\_apelido}, \texttt{email}, \texttt{senha\_hash}\\
     \texttt{perfil} (\texttt{MAE\_SOLO}, \texttt{DOADOR}, \texttt{VOLUNTARIO}, \texttt{ADMIN})\\
-    \texttt{registro\_profissional} (\texttt{OAB}, \texttt{COREN}, \texttt{CRP})\\
+    \texttt{registro\_profissional} (\texttt{OAB}, \texttt{COREN}, \texttt{CRP}), \texttt{registro\_verificado}\\
     \texttt{uf}, \texttt{municipio}, \texttt{bairro}, \texttt{zona} {\normalfont\textit{(sem rua/GPS)}}\\
     \texttt{whatsapp} {\normalfont\textit{(apenas doador)}}, \texttt{anonimizado\_em}%
 }
 
 % Left Column (Forum)
-\entitybox{top}{-6.65}{0.25}{4.55cm}{teal!65!black}{TOPICO (RF02, RF03)}{%
+\entitybox{top}{-6.65}{0.25}{4.55cm}{teal!65!black}{TOPICO (RF04, RF05)}{%
     \textbf{PK} \texttt{id}\\
     \textbf{FK} \texttt{autor\_id}\\
     \texttt{categoria} (\texttt{DUVIDAS}, \texttt{DESABAFO}, \texttt{DICAS})\\
@@ -65,7 +65,7 @@
     \texttt{ocultado\_moderacao}, \texttt{criado\_em}%
 }
 
-\entitybox{com}{-6.65}{-4.15}{4.55cm}{teal!65!black}{COMENTARIO (RF02, RF03)}{%
+\entitybox{com}{-6.65}{-4.40}{4.55cm}{teal!65!black}{COMENTARIO (RF04, RF05)}{%
     \textbf{PK} \texttt{id}\\
     \textbf{FK} \texttt{topico\_id}, \texttt{autor\_id}\\
     \texttt{conteudo} \texttt{[@SemPII]}\\
@@ -73,7 +73,7 @@
 }
 
 % Right Column (Vitrine & Mural)
-\entitybox{item}{6.75}{0.80}{4.75cm}{blue!65!black}{ITEM\_DOACAO (RF04)}{%
+\entitybox{item}{6.75}{0.80}{4.75cm}{blue!65!black}{ITEM\_DOACAO (RF06)}{%
     \textbf{PK} \texttt{id}\\
     \textbf{FK} \texttt{doador\_id}\\
     \texttt{categoria}, \texttt{estado\_conservacao}\\
@@ -81,7 +81,7 @@
     \texttt{uf}, \texttt{municipio}, \texttt{bairro}, \texttt{zona}, \texttt{status}%
 }
 
-\entitybox{ped}{6.75}{-2.20}{4.75cm}{blue!65!black}{PEDIDO\_AJUDA (RF05)}{%
+\entitybox{ped}{6.75}{-2.20}{4.75cm}{blue!65!black}{PEDIDO\_AJUDA (RF07)}{%
     \textbf{PK} \texttt{id}\\
     \textbf{FK} \texttt{mae\_id}\\
     \texttt{descricao}, \texttt{urgencia} (\texttt{BAIXA..ALTA})\\
@@ -89,7 +89,7 @@
 }
 
 % Bottom Center (Match)
-\entitybox{mat}{0}{-4.25}{5.15cm}{orange!65!black}{MATCH\_DOACAO (RF06)}{%
+\entitybox{mat}{0}{-4.55}{5.15cm}{orange!65!black}{MATCH\_DOACAO (RF08)}{%
     \textbf{PK} \texttt{id}\\
     \textbf{FK} \texttt{doador\_id}, \texttt{mae\_id}\\
     \textbf{FK} \texttt{item\_doacao\_id} {\normalfont\textit{(opcional)}}\\
@@ -139,15 +139,15 @@
 \node[card, anchor=north east] at ([xshift=-0.12cm, yshift=-0.48cm]ped.west) {1};
 
 % Item Doacao <-> Match Doacao (outer right corridor x = 9.55, zero crossings)
-\draw[rel] (item.east) -- (9.55, 0.80) -- (9.55, -4.65) -- ([yshift=-0.40cm]mat.east)
+\draw[rel] (item.east) -- (9.55, 0.80) -- (9.55, -4.95) -- ([yshift=-0.40cm]mat.east)
     node[card, pos=0.85, below] {0..*};
 \node[card, anchor=south west] at ([xshift=0.10cm, yshift=0.05cm]item.east) {1};
 
 % --- LGPD Footer Banner (wrapped cleanly inside diagram bounds) ---
 \filldraw[fill=orange!5, draw=orange!65!black, line width=0.75pt, rounded corners=2pt]
-    (-8.95, -6.95) rectangle (9.55, -6.00);
-\node[font=\sffamily\scriptsize, text=black!85, align=center, text width=17.8cm] at (0.30, -6.48)
-    {\textbf{Integridade na anonimização (\texttt{RF07}):} ao encerrar a conta, nome, e-mail, telefone e \textit{hash} de \texttt{USUARIO} são sobrescritos como ``Usuária removida'', preservando as chaves estrangeiras de \texttt{TOPICO}, \texttt{COMENTARIO} e \texttt{MATCH\_DOACAO}.};
+    (-8.95, -7.25) rectangle (9.55, -6.30);
+\node[font=\sffamily\scriptsize, text=black!85, align=center, text width=17.8cm] at (0.30, -6.78)
+    {\textbf{Integridade na anonimização (\texttt{RF09}):} ao encerrar a conta, nome, e-mail, telefone e \textit{hash} de \texttt{USUARIO} são sobrescritos como ``Usuária removida'', preservando as chaves estrangeiras de \texttt{TOPICO}, \texttt{COMENTARIO} e \texttt{MATCH\_DOACAO}.};
 
 \end{tikzpicture}%
 }
