@@ -1,0 +1,116 @@
+\begin{figure}[H]
+\centering
+\singlespacing
+\caption{Diagrama de Estados UML do ciclo de vida do fluxo de doação (\texttt{MatchDoacao})}
+\label{fig:estados_match}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\sffamily\footnotesize,
+    >=Latex,
+    trans/.style={->, line width=0.85pt, draw=black!80},
+    reopen/.style={->, dashed, line width=0.85pt, draw=blue!65!black},
+    tlabel/.style={font=\sffamily\scriptsize, text=black!85, fill=white, inner sep=1.8pt, align=center}
+]
+
+% Helper macro for UML state box with title compartment and internal actions
+% #1=name, #2=x, #3=y, #4=width, #5=color, #6=fill, #7=title, #8=actions
+\newcommand{\statebox}[8]{%
+    \node[
+        rectangle, rounded corners=6pt, draw=#5, line width=0.95pt,
+        fill=#6, text width=#4, align=left, inner sep=0pt
+    ] (#1) at (#2, #3) {%
+        \begin{minipage}{#4}%
+            \centering\vspace{3.5pt}\textbf{\scriptsize\texttt{#7}}\vspace{3.5pt}%
+        \end{minipage}\par\nointerlineskip%
+        {\color{#5}\hrule height 0.75pt}\par\nointerlineskip%
+        \begin{minipage}{#4}%
+            \vspace{3.5pt}\hspace{5pt}%
+            \parbox{\dimexpr #4 - 10pt\relax}{\scriptsize\raggedright #8}%
+            \vspace{4.5pt}%
+        \end{minipage}%
+    };
+}
+
+% --- Initial Pseudo-State ---
+\node[circle, fill=black!85, minimum size=0.34cm, inner sep=0pt] (init) at (0, 5.45) {};
+
+% --- Top Open States ---
+\statebox{anun}{-5.00}{3.55}{4.90cm}{blue!65!black}{blue!4}{ANUNCIADO}{%
+    Vitrine de Enxovais (\texttt{RF06}): item visível na plataforma; recebe interesses mostrando apenas o apelido da mãe.%
+}
+
+\statebox{soli}{5.00}{3.55}{4.90cm}{blue!65!black}{blue!4}{SOLICITADO}{%
+    Mural de Pedidos (\texttt{RF07}): demanda visível por nível de urgência e região, sem telefone cadastrado.%
+}
+
+% --- Central Active State ---
+\statebox{neg}{0}{-0.45}{6.20cm}{orange!70!black}{orange!6}{EM\_NEGOCIACAO}{%
+    Item/pedido travado para novas solicitações; link \texttt{wa.me} do doador visível apenas à \texttt{MAE\_SOLO} envolvida.%
+}
+
+% --- Terminal / Outcome States ---
+\statebox{conc}{-5.00}{-4.65}{4.90cm}{teal!65!black}{teal!5}{CONCLUIDO}{%
+    Doação efetivada; sai das listagens públicas e permanece no histórico das duas partes.%
+}
+
+\statebox{canc}{5.00}{-4.65}{5.10cm}{red!65!black}{red!4}{CANCELADO}{%
+    \textit{Match} encerrado e link \texttt{wa.me} revogado na API (por iniciativa das partes ou expiração).%
+}
+
+% --- Final Pseudo-State ---
+\node[circle, draw=black!85, line width=0.9pt, minimum size=0.46cm, inner sep=0pt] (final_outer) at (0, -4.65) {};
+\node[circle, fill=black!85, minimum size=0.26cm, inner sep=0pt] (final_inner) at (0, -4.65) {};
+
+% --- Transitions ---
+% Initial -> Open States
+\draw[trans] (init.west) -| (anun.north)
+    node[tlabel, pos=0.26, above] {\texttt{DOADOR} publica item (\texttt{RF06})};
+
+\draw[trans] (init.east) -| (soli.north)
+    node[tlabel, pos=0.26, above] {\texttt{MAE\_SOLO} cria pedido (\texttt{RF07})};
+
+% Open States -> EM_NEGOCIACAO
+\draw[trans] (anun.south) |- (neg.west);
+\node[tlabel, anchor=east, align=right] at (-5.20, 1.35)
+    {\texttt{DOADOR} aceita interesse /\\[-1pt]trava item e libera \texttt{wa.me}};
+
+\draw[trans] (soli.south) |- (neg.east);
+\node[tlabel, anchor=west, align=left] at (5.20, 1.35)
+    {\texttt{DOADOR} atende + WhatsApp /\\[-1pt]trava pedido e libera \texttt{wa.me}};
+
+% Self-transition: 7-day reminder (anchored dynamically to neg.north)
+\draw[trans, draw=orange!70!black] ([xshift=-0.85cm]neg.north) -- ++(0, 0.85) -- ++(1.70, 0) -- ([xshift=0.85cm]neg.north);
+\node[tlabel, text=orange!65!black, anchor=south] at ([yshift=0.95cm]neg.north)
+    {\texttt{Sistema} [7 dias sem conclusão] /\\[-1pt]envia lembrete às duas partes};
+
+% EM_NEGOCIACAO -> CONCLUIDO (into conc.north)
+\draw[trans] ([xshift=-1.75cm]neg.south) -- ++(0, -0.65) -| (conc.north);
+\node[tlabel] at (-4.35, -2.75) {\texttt{MAE\_SOLO} confirma entrega};
+
+% EM_NEGOCIACAO -> CANCELADO (into canc.north)
+\draw[trans] ([xshift=1.75cm]neg.south) -- ++(0, -0.65) -| (canc.north);
+\node[tlabel] at (4.55, -2.88)
+    {\texttt{MAE\_SOLO} ou \texttt{DOADOR} cancela (motivo opcional)\\[-1pt]ou \texttt{Sistema} [14 dias sem resposta]};
+
+% Terminal transitions -> Final Pseudo-State
+\draw[trans] (conc.east) -- (final_outer.west);
+\draw[trans] (canc.west) -- (final_outer.east)
+    node[tlabel, pos=0.50, above, yshift=3pt] {[autor remove\\[-1pt]item/pedido]};
+
+% Reopening transitions (outer corridors, zero crossings)
+% Mural reopening: CANCELADO -> SOLICITADO
+\draw[reopen] (canc.east) -- (10.35, -4.65) -- (10.35, 3.55) -- (soli.east);
+\node[tlabel, text=blue!65!black] at (10.35, -1.75)
+    {[origem: Mural] /\\[-1pt]reabre pedido\\[-1pt]como \texttt{SOLICITADO}};
+
+% Vitrine reopening: CANCELADO -> ANUNCIADO
+\draw[reopen] (canc.south) -- (5.00, -6.45) -- (-9.15, -6.45) -- (-9.15, 3.55) -- (anun.west);
+\node[tlabel, text=blue!65!black] at (0, -6.45)
+    {[origem: Vitrine] / reabre anúncio como \texttt{ANUNCIADO} e volta a aceitar solicitações};
+
+\end{tikzpicture}%
+}
+\vspace{0.15cm}
+
+{\small Fonte: autor (2026).}
+\end{figure}

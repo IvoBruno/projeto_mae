@@ -2,9 +2,9 @@
 
 A relevância de construir uma rede com essas características fica evidente ao observar os números da maternidade solo no Piauí, segundo o Instituto Brasileiro de Geografia e Estatística (IBGE). No recorte estadual, as mulheres já chefiam a maioria dos domicílios (50,36\%, um salto de 11,61 pontos percentuais frente aos 38,75\% de 2010), e cerca de 18,11\% dos lares são compostos por mães solo com seus filhos \cite{ibge2023}.
 
-Pelo Censo Demográfico \cite{ibge2023}, Parnaíba conta com 162.159 habitantes, sendo o segundo município mais populoso do estado e o principal centro urbano da Planície Litorânea, concentrando também o segundo maior volume de atendimento do Programa Bolsa Família no Piauí, com 18.549 famílias beneficiadas em 2024 segundo dados do Cadastro Único divulgados pelo Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome (MDS), ficando atrás apenas da capital Teresina \cite{brasil2024mds}. 
+Pelo Censo Demográfico \cite{ibge2023parnaiba}, Parnaíba conta com 162.159 habitantes, sendo o segundo município mais populoso do estado e o principal centro urbano da Planície Litorânea, concentrando também o segundo maior volume de atendimento do Programa Bolsa Família no Piauí, com 18.549 famílias beneficiadas em 2024 segundo dados do Cadastro Único divulgados pelo Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome (MDS), ficando atrás apenas da capital Teresina \cite{brasil2024mds}. 
 
-Além da quantidade de famílias atendidas por programas sociais, o abandono parental também agrava a situação financeira das mães solo. Em pesquisa com mães solo de Natal (RN), \textcite{sousa2025} registrou que 47\% das entrevistadas não recebiam pensão alimentícia ou ajuda financeira dos genitores. Embora obtido em outro município do Nordeste, o dado ilustra um quadro recorrente de restrição de renda e reforça a necessidade de um espaço de apoio e troca de itens infantis.
+Além da quantidade de famílias atendidas por programas sociais, o abandono parental também agrava a situação financeira das mães solo. Em pesquisa com mães solo de Natal (RN), \textcite{sousa2025} registrou que 47\% das entrevistadas não recebiam pensão alimentícia ou ajuda financeira dos genitores. Embora obtido em outro município do Nordeste, o dado ilustra um quadro recorrente de restrição de renda e reforça a necessidade de um espaço de apoio e troca de itens infantis. No âmbito local, a assistência social de Parnaíba já prevê o auxílio-natalidade como benefício eventual regulamentado pela Lei Municipal nº 2.674/2011 \cite{parnaiba2011}, operacionalizado pela Secretaria Municipal de Desenvolvimento Social e Cidadania (SEDESC) e pelos CRAS na forma de kits de enxoval para famílias em vulnerabilidade; por ter caráter provisório e restrito ao momento do nascimento, esse suporte não substitui uma rede contínua de doação de itens infantis ao longo do crescimento da criança.
 
 Outra análise necessária é a respeito dos períodos de gestação e puerpério, que trazem mudanças físicas e psicológicas intensas para a mulher. Como explicam \textcite[692]{brito2022}, esse é um momento de transição, tornando a mulher vulnerável a inúmeros desafios físicos e biopsicossociais.
 
@@ -16,37 +16,41 @@ Pelo lado da engenharia de software, a arquitetura foi escolhida para permitir a
 
 Ao buscar alternativas de aplicações já existentes, identificam-se alguns tipos principais de soluções. Primeiro, há plataformas como Peanut \cite{peanut2026} e BabyCenter \cite{babycenter2026}, que oferecem canais de interação e comunidade, ou a iniciativa Yá (AI4Good) \cite{ya2026}, focada no suporte de gestão financeira via WhatsApp para mães solo, sendo que algumas restringem parte de suas ferramentas a planos pagos, como o Peanut Plus.
 
-Em seguida, observam-se aplicações voltadas à doação, troca e venda de itens, seja com foco específico em artigos infantis, como o Givehood \cite{givehood2026}, seja de caráter mais geral entre vizinhos, como o Olio \cite{olio2026} e o Tem Açúcar? \cite{temacucar2026}. Existem também redes como a Cresci e Perdi \cite{crescieperdi2026}, que intermediam a compra e venda de itens infantis usados sob o conceito de ``moda circular'', mas cuja cobrança pelos produtos inviabiliza o atendimento a mães em situação de vulnerabilidade financeira. Assim, embora essas iniciativas atuem de forma direta ou indireta em frentes semelhantes, nenhuma delas unifica gratuidade integral, filtro de proximidade, fórum com proteção de dados e recorte para mães solo como pretende o EloMaterno (Tabela~\ref{tab:comparativo_plataformas}).
+Em seguida, observam-se aplicações voltadas à doação, troca e venda de itens, seja com foco específico em artigos infantis, como o Givehood \cite{givehood2026}, seja de caráter mais geral entre vizinhos, como o Olio \cite{olio2026} e o Tem Açúcar? \cite{temacucar2026}, além de iniciativas acadêmicas como o Solidário.com \cite{santos2026}, voltado a conectar doadores a instituições e pessoas em situação de vulnerabilidade. Existem também redes como a Cresci e Perdi \cite{crescieperdi2026}, que intermediam a compra e venda de itens infantis usados sob o conceito de ``moda circular'', mas cuja cobrança pelos produtos inviabiliza o atendimento a mães em situação de vulnerabilidade financeira. Por fim, canais informais em aplicativos de mensagens e redes sociais de uso geral, como grupos no WhatsApp e no Facebook, funcionam como alternativa cotidiana de troca e apoio, mas carecem de filtro estruturado por proximidade e expõem telefone ou perfil pessoal das participantes. Assim, embora essas iniciativas atuem de forma direta ou indireta em frentes semelhantes, nenhuma delas unifica gratuidade integral, filtro de proximidade, fórum com proteção de dados, ocultação de contato e endereço da beneficiária e recorte para mães solo como pretende o EloMaterno (Tabela~\ref{tab:comparativo_plataformas}).
 
 \begin{table}[H]
 \centering
 \singlespacing
 \caption{Comparativo entre Plataformas Existentes e o EloMaterno}
 \label{tab:comparativo_plataformas}
-\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{p{2.3cm}p{3.4cm}>{\centering\arraybackslash}p{2.2cm}>{\centering\arraybackslash}p{1.8cm}>{\centering\arraybackslash}p{2.6cm}>{\centering\arraybackslash}p{2.0cm}}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{2.4cm}p{2.9cm}>{\centering\arraybackslash}p{1.8cm}>{\centering\arraybackslash}p{1.7cm}>{\centering\arraybackslash}p{1.8cm}>{\centering\arraybackslash}p{1.6cm}>{\centering\arraybackslash}p{2.2cm}}
 \toprule
-\textbf{Plataforma} & \textbf{Foco Principal} & \textbf{Doação Gratuita de Insumos} & \textbf{Filtro por Proximidade} & \textbf{Fórum / Apoio Comunitário} & \textbf{Recorte para Mães Solo} \\
+\textbf{Plataforma / Canal} & \textbf{Foco Principal} & \textbf{Doação Gratuita} & \textbf{Filtro Proximidade} & \textbf{Fórum / Apoio} & \textbf{Recorte Mães Solo} & \textbf{Protege Tel. / Endereço} \\
 \midrule
-Peanut & Rede social materna & Não & Sim & Sim & Não (Genérico) \\
+Peanut & Rede social materna & Não & Sim & Sim & Não (Genérico) & Parcial (chat interno) \\
 \addlinespace[3pt]
-BabyCenter & Conteúdo e comunidade materna & Não & Não & Sim & Não (Genérico) \\
+BabyCenter & Conteúdo e comunidade materna & Não & Não & Sim & Não (Genérico) & Não (sem filtro PII) \\
 \addlinespace[3pt]
-Yá (AI4Good) & Assistente financeiro para mães solo & Não & Não & Não & Sim \\
+Yá (AI4Good) & Assistente financeiro para mães solo & Não & Não & Não & Sim & Não se aplica \\
 \addlinespace[3pt]
-Givehood & Troca/doação infantil local & Sim (Híbrido) & Sim & Não & Não \\
+Givehood & Troca/doação infantil local & Sim (Híbrido) & Sim & Não & Não & Parcial (chat interno) \\
 \addlinespace[3pt]
-Olio & Doação geral entre vizinhos & Sim & Sim & Não & Não \\
+Olio & Doação geral entre vizinhos & Sim & Sim & Não & Não & Parcial (chat interno) \\
 \addlinespace[3pt]
-Tem Açúcar? & Empréstimo e doação entre vizinhos & Sim (Híbrido) & Sim & Não & Não \\
+Tem Açúcar? & Empréstimo e doação entre vizinhos & Sim (Híbrido) & Sim & Não & Não & Parcial (chat interno) \\
 \addlinespace[3pt]
-Cresci e Perdi & Brechó / Compra e venda infantil & Não (Venda) & Não & Não & Não \\
+Cresci e Perdi & Brechó / Compra e venda infantil & Não (Venda) & Não & Não & Não & Não se aplica \\
+\addlinespace[3pt]
+Solidário.com \cite{santos2026} & Doação para ONGs e vulneráveis & Sim & Não & Não & Não & Não \\
+\addlinespace[3pt]
+Grupos informais (WhatsApp / Facebook) & Troca, doação e conversas gerais & Sim (Informal) & Não & Sim (Informal) & Não (Genérico) & Não \\
 \midrule
-\textbf{EloMaterno} & \textbf{Rede de apoio e enxoval} & \textbf{Sim (100\% Gratuito)} & \textbf{Sim} & \textbf{Sim (Com moderação PII)} & \textbf{Sim} \\
+\textbf{EloMaterno} & \textbf{Rede de apoio e enxoval} & \textbf{Sim (100\% Gratuito)} & \textbf{Sim} & \textbf{Sim (Com filtro PII)} & \textbf{Sim} & \textbf{Sim (filtro PII + match)} \\
 \bottomrule
 \end{tabular}
 \vspace{0.15cm}
 
-{\small Fonte: elaborado pelo autor com base nos sites das plataformas, consultados em nov. 2026.}
+{\small Fonte: elaborado pelo autor com base nos sites das plataformas (consultados em nov. 2026) e em \textcite{santos2026}.}
 \end{table}

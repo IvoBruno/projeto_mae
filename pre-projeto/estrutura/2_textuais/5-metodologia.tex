@@ -4,25 +4,25 @@ Com base no recorte social, arquitetural e jurídico estabelecido na Seção 4, 
 \subsection{Classificação e Enquadramento Metodológico}
 Trata-se de uma pesquisa aplicada de natureza tecnológica \cite{wazlawick2014}, cujo resultado é um artefato de software desenvolvido a partir de um problema real. O trabalho também assume caráter exploratório \cite{gil2017}, pois investiga o contexto socioeconômico da maternidade solo, com atenção especial à realidade de Parnaíba, no Piauí, e as exigências de proteção de dados pessoais para projetar e construir um produto mínimo viável (MVP) funcional.
 
-Quanto à abordagem, o projeto combina uma etapa qualitativa e outra quantitativa. Na frente qualitativa, os requisitos funcionais e não funcionais apresentados na Seção 5.3 foram levantados a partir de três fontes principais: a revisão bibliográfica sobre as demandas emocionais, materiais e de segurança relatadas por mães solo na literatura recente \cite{brito2022, araujo2025, sousa2025}; a análise documental da LGPD e de engenharia de requisitos voltada à privacidade \cite{brasil2018, moura2024}; e o estudo comparativo das funcionalidades e limitações das plataformas similares avaliadas na Seção 2, além do sistema de doações descrito por \textcite{santos2026}. Por não envolver aplicação de questionários ou entrevistas diretas com mães, que constituem um público em situação de vulnerabilidade cuja abordagem exigiria submissão prévia ao Comitê de Ética em Pesquisa (Resolução CNS nº 510/2016), o levantamento apoia-se integralmente em fontes secundárias e técnicas. Para não encerrar o trabalho sem evidência de uso da interface, a avaliação de usabilidade no TCC 2 será conduzida por métodos de inspeção que dispensam a participação direta das mães: avaliação heurística com três a cinco avaliadores da área de computação \cite{nielsen1994} e percurso cognitivo apoiado em personas construídas a partir da Seção 4. Já a frente quantitativa concentra-se na validação do software construído, medindo indicadores objetivos como o tempo de resposta das rotas da API sob carga e o percentual de cobertura dos testes automatizados.
+Quanto à abordagem, o projeto combina uma etapa qualitativa e outra quantitativa. Na frente qualitativa, os requisitos funcionais e não funcionais apresentados na Seção 5.3 foram levantados a partir de três fontes principais: a revisão bibliográfica sobre as demandas emocionais, materiais e de segurança relatadas por mães solo na literatura recente \cite{brito2022, araujo2025, sousa2025}; a análise documental da LGPD e de engenharia de requisitos voltada à privacidade \cite{brasil2018, moura2024}; e o estudo comparativo das funcionalidades e limitações das plataformas similares avaliadas na Seção 2, além do sistema de doações descrito por \textcite{santos2026}. Por não envolver aplicação de questionários ou entrevistas diretas com mães, que constituem um público em situação de vulnerabilidade cuja abordagem exigiria submissão prévia ao Comitê de Ética em Pesquisa, conforme a Resolução CNS nº 510/2016 \cite{brasil2016cns}, o levantamento apoia-se integralmente em fontes secundárias e técnicas. Para não encerrar o trabalho sem evidência de uso da interface, a avaliação de usabilidade no TCC 2 será conduzida por métodos de inspeção que dispensam a participação direta das mães: avaliação heurística com três a cinco avaliadores da área de computação \cite{nielsen1994} e percurso cognitivo apoiado em personas construídas a partir da Seção 4. Já a frente quantitativa concentra-se na validação do software construído, medindo indicadores objetivos como o tempo de resposta das rotas da API sob carga e o percentual de cobertura dos testes automatizados.
 
 \subsection{Ciclo de Desenvolvimento Ágil Adaptado (6 Sprints Quinzenais)}
-Para conduzir a construção desse artefato por um único autor, sem a divisão de papéis de equipe prevista no Scrum tradicional, será adotado um processo iterativo inspirado em Scrum e Kanban, mantendo práticas compatíveis com o trabalho individual: \textit{backlog} priorizado, \textit{sprints} de duas semanas, controle visual de tarefas em quadro Kanban no GitHub Projects e revisão quinzenal das entregas com o orientador. Ao todo, o cronograma de implementação será dividido em 6 \textit{sprints} quinzenais (12 semanas de codificação), organizadas da seguinte forma:
+Para conduzir a construção desse artefato por um único autor, sem a divisão de papéis de equipe prevista no Scrum tradicional, será adotado um processo iterativo inspirado em Scrum \cite{schwaber2020} e Kanban \cite{anderson2010}, mantendo práticas compatíveis com o trabalho individual: \textit{backlog} priorizado, \textit{sprints} de duas semanas, controle visual de tarefas em quadro Kanban no GitHub Projects e revisão quinzenal das entregas com o orientador. Ao fim de cada \textit{sprint}, serão executados os testes de unidade, integração e regras ArchUnit referentes às entregas do ciclo, registrando diretamente no texto do RTS os requisitos atendidos, as decisões técnicas tomadas e os testes realizados, de modo que os meses finais fiquem dedicados à consolidação e à revisão. Ao todo, o cronograma de implementação será dividido em 6 \textit{sprints} quinzenais (12 semanas de codificação), organizadas da seguinte forma:
 
 \begin{itemize}
-    \item \textit{Sprint 1}: Estrutura base em Arquitetura Hexagonal, banco de dados, cadastro por perfil, autenticação JWT e preenchimento por CEP (\texttt{RF01} a \texttt{RF03}).
+    \item \textit{Sprint 1}: Estrutura base em Arquitetura Hexagonal, banco de dados, cadastro por perfil, autenticação JWT, preenchimento por CEP (\texttt{RF01} a \texttt{RF03}) e configuração inicial dos testes de unidade (JUnit 5) e regras ArchUnit.
     \item \textit{Sprint 2}: Fórum comunitário (\texttt{RF04}), bloqueio automático de telefone/CPF (\texttt{RF05}), termo de consentimento no primeiro desabafo (\texttt{RF11}), bloqueio preventivo e denúncia de usuários (\texttt{RF10}) e painel administrativo mínimo para moderação manual de endereços, banimento e validação de registros profissionais (\texttt{RF04}, \texttt{RF05}, \texttt{RF10}).
     \item \textit{Sprint 3}: Vitrine de doações de itens infantis com fotos sem metadados e filtro por estado, cidade, bairro e zona (\texttt{RF06}).
     \item \textit{Sprint 4}: Mural de pedidos de ajuda por urgência (\texttt{RF07}) e aplicação do termo de consentimento em pedidos que envolvam criança (\texttt{RF11}).
     \item \textit{Sprint 5}: Fluxo seguro de conexão da doação, redirecionamento para o WhatsApp e notificações (\texttt{RF08}), além da anonimização e exclusão de dados (\texttt{RF09}).
-    \item \textit{Sprint 6}: Testes automatizados finais, avaliação heurística e percurso cognitivo, ajustes de desempenho e publicação em nuvem gratuita.
+    \item \textit{Sprint 6}: Ensaios de carga (k6), verificação de acessibilidade (WCAG 2.1, teclado, TalkBack e Lighthouse), avaliação heurística e percurso cognitivo, ajustes de desempenho e publicação em nuvem gratuita.
 \end{itemize}
 
 \subsection{Levantamento Preliminar de Requisitos (RFs e RNFs)}
 \label{sec:requisitos}
-As entregas distribuídas nessas seis \textit{sprints} desdobram-se em um conjunto enxuto de requisitos levantados a partir da base teórica e normativa, priorizando os dois eixos centrais da aplicação (apoio informativo e emocional e acesso a itens infantis) com indicação da origem e da prioridade de cada item.
+As entregas distribuídas nessas seis \textit{sprints} desdobram-se em um conjunto enxuto de requisitos levantados a partir da base teórica e normativa e redigidos de forma verificável segundo as diretrizes de engenharia de requisitos de \textcite{sommerville2019}, priorizando os dois eixos centrais da aplicação (apoio informativo e emocional e acesso a itens infantis) com indicação da origem e da prioridade de cada item.
 
-Como o desenvolvimento será conduzido por um único autor em 12 semanas, esses requisitos foram classificados pelo método MoSCoW (\textit{Must}, \textit{Should}, \textit{Could} e \textit{Won't}) para proteger a entrega do núcleo funcional e das exigências da LGPD caso o cronograma aperte. Na ordem de corte, saem primeiro os recursos \textit{Could} internos aos requisitos: as notificações \textit{push} e por e-mail (\texttt{RF08}), substituíveis pela consulta de status na tela, e o \textit{badge} de registro profissional (\texttt{RF01} e \texttt{RF04}), que não impede o funcionamento do fórum. Persistindo restrição de tempo, o corte avança sobre os itens \textit{Should}, adiando o Mural de Pedidos (\texttt{RF07}), já que a Vitrine (\texttt{RF06}) cobre a intermediação de enxovais, e restringindo o \texttt{RF10} ao bloqueio imediato entre contas sem fila administrativa. Os itens \textit{Must} (\texttt{RF01} a \texttt{RF06}, o núcleo seguro do \texttt{RF08}, \texttt{RF09} e \texttt{RF11}) permanecem preservados, enquanto chat em tempo real, rastreamento por GPS e aplicativo nativo figuram como \textit{Won't} fora do MVP (Tabela~\ref{tab:rf}).
+Como o desenvolvimento será conduzido por um único autor em 12 semanas, esses requisitos foram classificados pelo método MoSCoW (\textit{Must}, \textit{Should}, \textit{Could} e \textit{Won't}) para proteger a entrega do núcleo funcional e das exigências da LGPD caso o cronograma aperte. Na ordem de corte, saem primeiro os recursos \textit{Could} internos aos requisitos: as notificações por e-mail (\texttt{RF08}), substituíveis pela consulta de status na tela, e o \textit{badge} de registro profissional (\texttt{RF01} e \texttt{RF04}), que não impede o funcionamento do fórum. Persistindo restrição de tempo, o corte avança sobre os itens \textit{Should}, adiando o Mural de Pedidos (\texttt{RF07}), já que a Vitrine (\texttt{RF06}) cobre a intermediação de enxovais, e restringindo o \texttt{RF10} ao bloqueio imediato entre contas sem fila administrativa. Os itens \textit{Must} (\texttt{RF01} a \texttt{RF06}, o núcleo seguro do \texttt{RF08}, \texttt{RF09} e \texttt{RF11}) permanecem preservados, enquanto chat em tempo real, rastreamento por GPS, notificações \textit{Web Push} e aplicativo nativo figuram como \textit{Won't} fora do MVP (Tabela~\ref{tab:rf}).
 
 {\singlespacing
 \footnotesize
@@ -63,7 +63,7 @@ RF06 \newline \textit{Must} & Vitrine Colaborativa de Enxovais & Permitir o cada
 \addlinespace[2pt]
 RF07 \newline \textit{Should} & Mural de Pedidos de Ajuda & Permitir que mães solo publiquem demandas materiais classificadas por nível de urgência (\texttt{BAIXA}, \texttt{MEDIA}, \texttt{ALTA}) e que doadores filtrem esses pedidos por recorte territorial. & \textcite[184, 191]{santos2026}; \textcite[9]{araujo2025} \\
 \addlinespace[2pt]
-RF08 \newline \textit{Must} & Match de Doação & Gerenciar as solicitações (\texttt{SOLICITADO}, \texttt{ANUNCIADO}, \texttt{EM\_NEGOCIACAO}, \texttt{CONCLUIDO}, \texttt{CANCELADO}), liberar o link do WhatsApp (\texttt{wa.me}) em fluxo seguro e enviar notificações \textit{push} ou por e-mail a cada mudança de status (detalhados na Tabela~\ref{tab:status}). & \textcite[178]{santos2026}; \textcite{cavoukian2009}; \textcite[11]{araujo2025} \\
+RF08 \newline \textit{Must} & Match de Doação & Gerenciar as solicitações (\texttt{SOLICITADO}, \texttt{ANUNCIADO}, \texttt{EM\_NEGOCIACAO}, \texttt{CONCLUIDO}, \texttt{CANCELADO}), liberar o link do WhatsApp (\texttt{wa.me}) em fluxo seguro e enviar notificações por e-mail (via Brevo) a cada mudança de status (detalhados na Tabela~\ref{tab:status}); notificações \textit{Web Push} ficam previstas como trabalho futuro. & \textcite[178]{santos2026}; \textcite{cavoukian2009}; \textcite[11]{araujo2025} \\
 \addlinespace[2pt]
 RF09 \newline \textit{Must} & Exclusão Lógica e Anonimização & Permitir encerrar a conta a qualquer momento. Nome, e-mail, telefone e \textit{hash} da senha são sobrescritos de forma irreversível; o registro permanece como ``Usuária removida'' para manter a integridade de tópicos e \textit{matches}. Nas cópias automáticas do banco (Neon), o histórico rotativo expira ao fim da janela de retenção do plano gratuito (6 horas). & \textcite[art. 18]{brasil2018}; \textcite[3-4]{moura2024} \\
 \addlinespace[2pt]
@@ -91,19 +91,23 @@ O fluxo impede a exposição do telefone dentro da plataforma. Ao iniciar a conv
 \toprule
 \textbf{Status} & \textbf{Descrição} \\
 \midrule
-\texttt{SOLICITADO} / \texttt{ANUNCIADO} & Pedido de ajuda ou anúncio de doação aberto na plataforma, à espera de um \texttt{DOADOR} ou de uma \texttt{MAE\_SOLO}. \\
+\texttt{SOLICITADO} / \texttt{ANUNCIADO} & Estados iniciais abertos na plataforma: pedido criado pela \texttt{MAE\_SOLO} no mural (\texttt{SOLICITADO}) ou item publicado pelo \texttt{DOADOR} na vitrine (\texttt{ANUNCIADO}, podendo receber manifestações de interesse sem expor telefone). \\
 \addlinespace
-\texttt{EM\_NEGOCIACAO} & Atendimento iniciado no mural ou interesse aceito pelo \texttt{DOADOR} na vitrine; a partir daí o item trava novas solicitações e o link \texttt{wa.me} do doador fica visível apenas para a \texttt{MAE\_SOLO} combinar a entrega. \\
+\texttt{EM\_NEGOCIACAO} & Disparado pelo \texttt{DOADOR}, seja ao atender diretamente um pedido \texttt{SOLICITADO} no mural, seja ao aceitar um interesse em item \texttt{ANUNCIADO} na vitrine. Trava novas solicitações e libera o link \texttt{wa.me} apenas para a \texttt{MAE\_SOLO}. Sem conclusão após 7 dias, o sistema envia lembrete às duas partes; após 14 dias sem resposta, cancela por inatividade. \\
 \addlinespace
-\texttt{CONCLUIDO} & Depois da entrega, a \texttt{MAE\_SOLO} marca a doação como concluída. O registro continua salvo para os dois envolvidos, mas deixa de aparecer para o restante da plataforma. \\
+\texttt{CONCLUIDO} & Estado final disparado pela \texttt{MAE\_SOLO} após receber o item. O registro permanece salvo no histórico dos dois envolvidos, mas é retirado das listagens públicas. \\
 \addlinespace
-\texttt{CANCELADO} & Qualquer uma das partes pode cancelar a combinação enquanto o status for \texttt{EM\_NEGOCIACAO}, escolhendo um motivo pronto ou preenchendo uma justificativa opcional em texto livre. \\
+\texttt{CANCELADO} & Disparado por qualquer uma das partes durante \texttt{EM\_NEGOCIACAO} (com motivo pronto ou justificativa opcional) ou automaticamente pelo sistema após 14 dias de inatividade. Revoga o link \texttt{wa.me}, encerra o \textit{match} atual e retorna o anúncio para \texttt{ANUNCIADO} (vitrine) ou o pedido para \texttt{SOLICITADO} (mural), salvo exclusão pelo autor. \\
 \bottomrule
 \end{tabular}
 \vspace{0.15cm}
 
 {\small Fonte: autor (2026).}
 \end{table}
+
+A Figura~\ref{fig:estados_match} formaliza essa máquina de estados em notação UML, detalhando cada transição, o ator ou evento responsável pelo disparo e as regras de reabertura e inatividade.
+
+\input{estrutura/2_textuais/fig_estados_match}
 
 A sequência completa dessas interações nos caminhos da Vitrine de Enxovais e do Mural de Pedidos, destacando o momento exato em que o link do WhatsApp é liberado e os bloqueios de segurança, está detalhada na Figura~\ref{fig:sequencia_match}.
 
@@ -127,11 +131,15 @@ RNF02 & Autenticação \textit{Stateless} e Criptografia & Gerenciar sessões vi
 \addlinespace
 RNF03 & Privacidade e Minimização Territorial (LGPD) & Restringir a localização armazenada a Estado, Município, Bairro e Zona, descartando o CEP imediatamente após a consulta e sem retenção de logradouro, número residencial ou coordenadas GPS no banco de dados. \\
 \addlinespace
-RNF04 & Desempenho de Consultas & Garantir tempo de resposta inferior a 300 ms no percentil 95 ($p95 < 300\text{ ms}$) nas listagens paginadas, utilizando índices compostos B-Tree no banco de dados. \\
+RNF04 & Desempenho de Consultas & Garantir tempo de resposta inferior a 500 ms no percentil 95 ($p95 < 500\text{ ms}$) nas listagens paginadas, utilizando índices compostos B-Tree no banco de dados, com 20 usuários virtuais simultâneos durante 3 minutos sobre base populada com 1.000 doações e 1.000 tópicos, medido no ambiente publicado (Render + Neon) com a instância aquecida (excluindo a primeira requisição de \textit{cold start}). \\
 \addlinespace
 RNF05 & Otimização de Mídia e Dados Móveis & Imagens da vitrine devem ser entregues com largura máxima de 500 px e tamanho máximo de 100 KB para reduzir o consumo de franquia móvel das usuárias. \\
 \addlinespace
-RNF06 & Responsividade e Acessibilidade Móvel & Adequar a interface ao padrão \textit{mobile-first} em telas a partir de 360 px de largura, observando os critérios de contraste e navegação das diretrizes WCAG 2.1 (nível AA). \\
+RNF06 & Responsividade e Acessibilidade Móvel & Adequar a interface ao padrão \textit{mobile-first} em telas a partir de 360 px de largura, observando os critérios de contraste e navegação das diretrizes WCAG 2.1, nível AA \cite{w3c2018wcag}. \\
+\addlinespace
+RNF07 & Expiração e Revogação Imediata de Tokens & Tokens de acesso JWT expiram em 30 minutos, e tokens de contas banidas (\texttt{RF10}) ou excluídas (\texttt{RF09}) são recusados na requisição seguinte (HTTP 401), mediante validação do status ativo da conta. \\
+\addlinespace
+RNF08 & Limitação de Taxa no Login (\textit{Rate Limiting}) & Limitar as tentativas de login a 5 tentativas por minuto por endereço IP, retornando HTTP 429 em caso de excesso para conter ataques de força bruta. \\
 \bottomrule
 \end{tabular}
 \vspace{0.15cm}
@@ -143,16 +151,31 @@ RNF06 & Responsividade e Acessibilidade Móvel & Adequar a interface ao padrão 
 
 Para atender aos requisitos funcionais e às restrições de desempenho e privacidade das Tabelas~\ref{tab:rf} e \ref{tab:rnf}, a escolha das tecnologias seguiu três critérios: custo zero de operação em camadas gratuitas, validação de dados no cliente e no servidor, e produtividade para um único desenvolvedor (Tabela~\ref{tab:stack}).
 
-\begin{table}[H]
-\centering
-\singlespacing
-\caption{Pilha Tecnológica (\textit{Stack}) Selecionada para o EloMaterno}
-\label{tab:stack}
+{\singlespacing
 \small
-\begin{tabular}{p{3.3cm}p{3.9cm}p{7.5cm}}
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{p{2.9cm}p{3.4cm}p{8.5cm}}
+\caption{Pilha Tecnológica (\textit{Stack}) Selecionada para o EloMaterno}
+\label{tab:stack} \\
 \toprule
 \textbf{Camada / Componente} & \textbf{Tecnologia Selecionada} & \textbf{Justificativa da Escolha} \\
 \midrule
+\endfirsthead
+
+\multicolumn{3}{c}{\small Tabela~\ref{tab:stack} -- Pilha Tecnológica (\textit{Stack}) Selecionada para o EloMaterno (continuação)} \\[4pt]
+\toprule
+\textbf{Camada / Componente} & \textbf{Tecnologia Selecionada} & \textbf{Justificativa da Escolha} \\
+\midrule
+\endhead
+
+\multicolumn{3}{r}{\scriptsize\textit{(continua)}} \\
+\endfoot
+
+\bottomrule
+\addlinespace[4pt]
+\multicolumn{3}{c}{\small Fonte: autor (2026).} \\
+\endlastfoot
+
 Arquitetura de Software & Arquitetura Hexagonal (\textit{Ports \& Adapters}) & Isola o núcleo para facilitar a troca futura de serviços gratuitos caso mudem seus limites de uso, mexendo apenas no adaptador correspondente, além de permitir testar regras de privacidade sem subir banco de dados. \\
 \addlinespace[3pt]
 \textit{Back-end} (API REST) & Java 17+ / Spring Boot 3 & Combina tipagem estática, que evita erros silenciosos em regras sensíveis de dados, com a produtividade do ecossistema Spring para um único desenvolvedor cumprir as seis \textit{sprints}. \\
@@ -167,34 +190,32 @@ Banco de Dados e Migrações & PostgreSQL 15+ / Flyway & Preferido frente a banc
 \addlinespace[3pt]
 Armazenamento de Imagens & Cloudinary CDN & Tira o peso de \textit{upload} e tratamento de fotos do servidor gratuito e já entrega imagens leves para poupar a franquia móvel das usuárias. \\
 \addlinespace[3pt]
-Qualidade e Testes & JUnit 5 + ArchUnit + k6 & Conjunto gratuito e leve: JUnit 5 testa o domínio em milissegundos, ArchUnit trava desvios de camadas no código e k6 simula carga localmente. \\
+Qualidade e Testes & JUnit 5 + ArchUnit + k6 & Conjunto gratuito e leve: JUnit 5 testa o domínio em milissegundos, ArchUnit trava desvios de camadas no código e k6 executa ensaios de carga contra a API publicada sem exigir infraestrutura paga. \\
 \addlinespace[3pt]
-Infraestrutura e Deploy & Docker + Render + Neon + Vercel & Docker evita diferenças entre a máquina local e a nuvem, enquanto Vercel, Render e Neon oferecem planos gratuitos integrados ao GitHub e sem bloqueio manual por inatividade. \\
+Infraestrutura e Deploy & Docker + Render + Neon + Vercel & Docker evita diferenças entre a máquina local e a nuvem, e os provedores oferecem camadas gratuitas integradas ao GitHub. O Render gratuito desliga o serviço após 15 minutos sem tráfego (com \textit{cold start} de cerca de 1 minuto) e o Neon suspende a computação após 5 minutos de inatividade (retomando automaticamente em centenas de milissegundos, sem pausa manual). Como mitigação, um \textit{ping} agendado via GitHub Actions em rota leve (\texttt{/health}, sem consultar o banco) manterá a API ativa dentro das 750 h/mês do Render sem consumir a cota mensal do Neon. \\
 \addlinespace[3pt]
 Validação de endereços & ViaCEP & API pública gratuita e sem chave de acesso que evita erros de digitação de cidade e bairro no celular. \\
-\bottomrule
-\end{tabular}
-\vspace{0.15cm}
+\addlinespace[3pt]
+Notificações por E-mail & Brevo (API REST / Free Tier) & Envia alertas transacionais de mudança de status do \textit{match} (\texttt{RF08}) pela porta \texttt{NotificacaoPort} sem exigir \textit{service worker} na SPA nem domínio pago, oferecendo até 300 e-mails/dia no plano gratuito. Notificações \textit{Web Push} ficam fora do MVP como trabalho futuro. \\
+\end{longtable}
+}
 
-{\small Fonte: autor (2026).}
-\end{table}
-
-Na organização interna do \textit{back-end}, as entidades centrais do negócio (\texttt{Usuario}, \texttt{Topico}, \texttt{Doacao}, \texttt{Pedido} e \texttt{MatchDoacao}) ficam isoladas no núcleo de domínio, sem depender de \textit{frameworks} externos. Toda comunicação com o que está fora passa por contratos explícitos divididos entre portas de entrada, que expõem os casos de uso aos controladores REST e aos testes, e portas de saída, implementadas pelos adaptadores de banco de dados, envio de imagens, busca de CEP e notificações (Figura~\ref{fig:arquitetura}).
+Na organização interna do \textit{back-end}, as entidades do negócio (\texttt{Usuario}, \texttt{Registro\-Consentimento}, \texttt{Topico}, \texttt{Comentario}, \texttt{Doacao}, \texttt{Pedido}, \texttt{MatchDoacao}, \texttt{Bloqueio} e \texttt{Denuncia}) e o objeto de valor \texttt{TextoPublico} ficam isolados no núcleo de domínio em Java puro, sem depender de \textit{frameworks} externos. Toda comunicação com o que está fora passa por contratos explícitos divididos entre portas de entrada, acionadas pelos adaptadores primários (controladores REST, consumidos pela SPA React via HTTPS/JSON, e testes automatizados), e portas de saída, implementadas pelos adaptadores de banco de dados, envio de imagens, busca de CEP e notificações. Entre as portas de entrada, o caso de uso \texttt{ModeracaoUseCase} concentra bloqueios, denúncias, revisão da fila de endereços e conferência de registros profissionais pelo \texttt{ADMIN} (Figura~\ref{fig:arquitetura}).
 
 \input{estrutura/2_textuais/fig_arquitetura}
 
-Dois elementos desse desenho concentram as travas de privacidade que serão cobradas mais adiante nos testes. O primeiro é a entidade \texttt{MatchDoacao}. Em vez de tratar o controle da entrega dentro do próprio anúncio, essa classe registra separadamente cada tentativa de combinação entre doador e mãe, guarda os status da Tabela~\ref{tab:status} e impede a geração do link \texttt{wa.me} fora da fase \texttt{EM\_NEGOCIACAO}. Já o segundo é a anotação customizada \texttt{@SemPII}, criada para marcar títulos, relatos e comentários recebidos pela aplicação e disparar uma checagem por expressões regulares que devolve erro HTTP 422 ao detectar padrões de CPF ou telefone e encaminha menções suspeitas de endereço residencial para revisão oculta na fila de moderação do \texttt{ADMIN}.
+Dois elementos desse desenho concentram as travas de privacidade que serão cobradas mais adiante nos testes. O primeiro é a entidade \texttt{MatchDoacao}. Em vez de tratar o controle da entrega dentro do próprio anúncio, essa classe registra separadamente cada tentativa de combinação entre doador e mãe, guarda os status da Tabela~\ref{tab:status} e impede a geração do link \texttt{wa.me} fora da fase \texttt{EM\_NEGOCIACAO}. Já o segundo é o objeto de valor \texttt{TextoPublico}, implementado em Java puro no núcleo de domínio: seu construtor rejeita padrões de CPF ou telefone por expressões regulares e sinaliza menções suspeitas de endereço residencial para revisão oculta na fila de moderação do \texttt{ADMIN}. Na borda HTTP, a anotação customizada \texttt{@SemPII} (baseada em Jakarta Validation) fica restrita aos DTOs do adaptador REST e invoca essa mesma regra de \texttt{TextoPublico} para devolver erro HTTP 422 sem introduzir dependência de \textit{framework} no domínio.
 
 No plano de persistência, o modelo conceitual de dados materializa as regras de minimização territorial e conformidade com a LGPD ao excluir logradouros da entidade \texttt{USUARIO}, isolar aceites de termos e denúncias e preservar as chaves estrangeiras após a anonimização de conta (Figura~\ref{fig:der}).
 
 \input{estrutura/2_textuais/fig_der}
 
 \subsection{Procedimentos de Teste e Garantia da Qualidade}
-Definir uma boa arquitetura no papel não garante, por si só, que o software final estará livre de falhas. Por esse motivo, os testes e a validação do EloMaterno foram pensados para caminhar junto com cada uma das seis \textit{sprints}, cuidando para que eventuais descuidos durante a codificação não quebrem o isolamento entre as camadas nem deixem vazar dados pessoais das usuárias.
+Definir uma boa arquitetura no papel não garante, por si só, que o software final estará livre de falhas. Por esse motivo, os testes e a validação do EloMaterno foram pensados para caminhar junto com cada uma das seis \textit{sprints}, cuidando para que eventuais descuidos durante a codificação não quebrem o isolamento entre as camadas nem deixem vazar dados pessoais das usuárias. A estratégia de verificação combina testes de unidade, de integração e de sistema em camadas complementares, seguindo os princípios de teste de software descritos por \textcite{valente2020}.
 
-Dentro do \textit{back-end}, esse trabalho de verificação será dividido em duas partes. Na primeira, será utilizado o JUnit 5 para testar separadamente as regras de negócio do domínio, como a máquina de estados de \texttt{MatchDoacao} e o bloqueio de telefones e CPFs via \texttt{@SemPII}, junto com o ArchUnit, que conferirá se nenhuma classe de tela ou de banco invada o pacote de domínio da Arquitetura Hexagonal. Para evitar falhas na calibragem do filtro, será montada uma bateria de 100 frases de teste, sendo metade com dados pessoais disfarçados e metade com relatos comuns que trazem números inofensivos, como idades de filhos, medindo assim os falsos positivos, os falsos negativos e a taxa de acerto. Já na segunda parte, o foco irá para as rotas da API REST. Nessa etapa será seguida a lógica apontada por \textcite{banias2021}, enviando ao servidor tanto requisições normais quanto dados propositalmente errados e tentativas de acesso indevido, para conferir os códigos HTTP de erro e garantir que o telefone nunca vaze antes da fase \texttt{EM\_NEGOCIACAO} nem seja exposto a outra usuária.
+Dentro do \textit{back-end}, esse trabalho de verificação será dividido em duas partes. Na primeira, será utilizado o JUnit 5 para testar separadamente as regras de negócio do domínio, como a máquina de estados de \texttt{MatchDoacao} e a validação do objeto de valor \texttt{TextoPublico}, junto com o ArchUnit, que conferirá se nenhuma classe do pacote de domínio depende de \textit{frameworks} externos como Spring, JPA ou Jakarta Validation. Para evitar viés na calibragem do filtro, será montada uma bateria de 100 frases fictícias (50 contendo CPF ou telefone, inclusive com espaços, pontos ou dígitos por extenso, e 50 relatos comuns com números inofensivos, como idades de filhos e medidas de enxoval). Metade desse conjunto seguirá os padrões de numeração da Anatel e da Receita Federal combinados a variações típicas de anúncios e fóruns abertos, e a outra metade será redigida de forma independente pelos três a cinco avaliadores da área de computação sem acesso às expressões regulares implementadas. Como critério de aprovação, o filtro deverá barrar pelo menos 90\% das frases com CPF ou telefone e registrar no máximo 5\% de falsos positivos. Já na segunda parte, o foco irá para as rotas da API REST. Nessa etapa será seguida a lógica apontada por \textcite{banias2021}, enviando ao servidor tanto requisições normais quanto dados propositalmente errados e tentativas de acesso indevido, para conferir os códigos HTTP de erro e garantir que o telefone nunca vaze antes da fase \texttt{EM\_NEGOCIACAO} nem seja exposto a outra usuária.
 
-Por último, a sexta \textit{sprint} será reservada para avaliar o comportamento do sistema sob uso mais intenso e em telas de celular antes da publicação em nuvem. Nessa etapa, a ferramenta k6 será usada para simular vários acessos ao mesmo tempo nas listagens da vitrine e do fórum, buscando manter o tempo de resposta abaixo de 300 milissegundos, ao passo que a interface passará por testes em resoluções móveis (a partir de 360 px) e de contraste visual baseados na WCAG 2.1, tanto via Lighthouse quanto manualmente para navegação via teclado e com leitor de tela (TalkBack).
+Por último, a sexta \textit{sprint} será reservada para publicar a aplicação em nuvem e avaliar seu comportamento sob carga e em telas de celular. Após o \textit{deploy} no ambiente publicado (Render + Neon) com a instância aquecida, a ferramenta k6 simulará 20 usuários virtuais simultâneos durante 3 minutos nas listagens paginadas da vitrine e do fórum, sobre uma base populada com 1.000 doações e 1.000 tópicos, buscando manter o percentil 95 abaixo de 500 milissegundos. A primeira requisição de aquecimento ficará fora do cálculo do $p95$, e o tempo de partida a frio (\textit{cold start}) da camada gratuita será registrado separadamente como limitação operacional no relatório final. Em paralelo, a interface passará por testes em resoluções móveis (a partir de 360 px) e de contraste visual baseados na WCAG 2.1, tanto via Lighthouse quanto manualmente para navegação via teclado e com leitor de tela (TalkBack).
 
 Como o público-alvo não participará de testes presenciais por questões éticas, a validação de usabilidade será complementada na sexta \textit{sprint} por duas inspeções estruturadas. Primeiro, será aplicado um percurso cognitivo sobre as tarefas centrais do MVP (cadastro por CEP, publicação no fórum, solicitação de doação e bloqueio de perfil) usando personas construídas a partir da Seção 4. Em seguida, três a cinco avaliadores da área de computação inspecionarão a interface com base nas dez heurísticas de \textcite{nielsen1994}. Cada problema encontrado receberá grau de severidade de 0 a 4 para orientar as correções antes da entrega (Tabela~\ref{tab:testes}).
 
@@ -203,21 +224,22 @@ Como o público-alvo não participará de testes presenciais por questões étic
 \singlespacing
 \caption{Estratégia de Testes e Critérios de Validação do MVP}
 \label{tab:testes}
-\small
-\begin{tabular}{p{3.0cm}p{2.9cm}p{4.0cm}p{4.4cm}}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{2.7cm}p{2.6cm}p{4.7cm}p{4.8cm}}
 \toprule
 \textbf{Tipo de Teste} & \textbf{Ferramenta} & \textbf{Alvo de Verificação} & \textbf{Critério de Aceite / Meta} \\
 \midrule
-Testes de Unidade & JUnit 5 & Regras de domínio (\texttt{MatchDoacao}, anonimização e \texttt{@SemPII} sobre conjunto de 100 textos: 50 com dados pessoais e 50 sem, incluindo números comuns como idades de filhos) & Cobertura mínima de 80\% no núcleo de domínio e registro da taxa de acerto, falsos positivos e falsos negativos do filtro. \\
-\addlinespace
-Testes de Arquitetura & ArchUnit & Isolamento entre o pacote de domínio e os adaptadores externos (REST e JPA) & Zero violações de dependência direta entre controladores/interface e camada de banco de dados. \\
-\addlinespace
-Testes de Integração da API & Spring Boot Test / MockMvc & Rotas REST, autenticação JWT, isolamento entre contas (usuária B consulta o \textit{match} da usuária A) e controle de exposição de telefone por status & Retorno HTTP 403 no acesso cruzado entre usuárias, HTTP 422 para dados sensíveis e ausência de telefone no JSON enquanto o status for \texttt{SOLICITADO} ou \texttt{ANUNCIADO}. \\
-\addlinespace
-Ensaios de Carga e Desempenho & k6 & Consultas paginadas da Vitrine de Doações e do Fórum Comunitário com filtros territoriais & Tempo de resposta no percentil 95 inferior a 300 ms ($p95 < 300\text{ ms}$) sob carga simulada. \\
-\addlinespace
-Inspeção de Usabilidade e Acessibilidade & Chrome DevTools / Lighthouse & Telas da aplicação web em resolução móvel (\textit{mobile-first}) & Layout funcional a partir de 360 px de largura e conformidade com os critérios de contraste da WCAG 2.1 (nível AA). \\
-\addlinespace
+Testes de Unidade & JUnit 5 & Regras de domínio (\texttt{MatchDoacao}, anonimização e \texttt{TextoPublico} sobre 100 frases: 50 com CPF/telefone, inclusive com espaços, pontos ou por extenso, e 50 sem dados pessoais, sendo metade redigida de forma independente pelos avaliadores de computação e metade baseada em padrões Anatel/Receita Federal) & Cobertura mínima de 80\% no núcleo de domínio; bloqueio de pelo menos 90\% das frases com CPF ou telefone e no máximo 5\% de falsos positivos. \\
+\addlinespace[3pt]
+Testes de Arquitetura & ArchUnit & Isolamento entre o pacote de domínio e dependências externas (Spring/REST, JPA e Jakarta Validation) & Zero violações de dependência direta entre o núcleo de domínio e \textit{frameworks} web, de validação ou de banco de dados. \\
+\addlinespace[3pt]
+Testes de Integração da API & Spring Boot Test / MockMvc & Rotas REST, autenticação JWT, isolamento entre contas (usuária B consulta o \textit{match} da usuária A) e controle de exposição de telefone por status & Retorno HTTP 401 para token de conta banida ou excluída, HTTP 403 no acesso cruzado entre usuárias, HTTP 422 para dados sensíveis, HTTP 429 ao exceder o limite de login e ausência de telefone no JSON enquanto o status for \texttt{SOLICITADO} ou \texttt{ANUNCIADO}. \\
+\addlinespace[3pt]
+Ensaios de Carga e Desempenho & k6 & Consultas paginadas da Vitrine de Doações e do Fórum Comunitário com filtros territoriais (base de 1.000 doações e 1.000 tópicos no ambiente publicado Render + Neon aquecido) & Tempo de resposta no percentil 95 inferior a 500 ms ($p95 < 500\text{ ms}$) com 20 usuários virtuais simultâneos durante 3 minutos. \\
+\addlinespace[3pt]
+Inspeção de Usabilidade e Acessibilidade & Chrome DevTools / Lighthouse / TalkBack & Telas da aplicação web em resolução móvel (\textit{mobile-first}) & Layout funcional a partir de 360 px de largura, conformidade com os critérios de contraste da WCAG 2.1 (nível AA), todas as ações principais concluídas só com teclado e com TalkBack, e nota de acessibilidade do Lighthouse $\ge 90$. \\
+\addlinespace[3pt]
 Avaliação Heurística e Percurso Cognitivo & 10 Heurísticas de Nielsen / Personas & Fluxos críticos do MVP (cadastro, fórum, doação e bloqueio) inspecionados por 3 a 5 avaliadores de computação com personas da Seção 4 & Relatório com problemas classificados por severidade (0 a 4) e correção de 100\% das falhas graves ou catastróficas (níveis 3 e 4). \\
 \bottomrule
 \end{tabular}
@@ -225,3 +247,70 @@ Avaliação Heurística e Percurso Cognitivo & 10 Heurísticas de Nielsen / Pers
 
 {\small Fonte: autor (2026).}
 \end{table}
+
+Para assegurar que nenhum requisito funcional ou não funcional permaneça sem verificação explícita, a Tabela~\ref{tab:matriz_testes} consolida a matriz de rastreabilidade do MVP, associando cada requisito definido nas Tabelas~\ref{tab:rf} e \ref{tab:rnf} ao respectivo tipo de teste e caso de verificação.
+
+{\singlespacing
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{p{1.3cm}p{3.0cm}p{10.5cm}}
+\caption{Matriz de Rastreabilidade entre Requisitos e Casos de Teste}
+\label{tab:matriz_testes} \\
+\toprule
+\textbf{Req.} & \textbf{Tipo de Teste} & \textbf{Caso de Teste / Critério de Verificação} \\
+\midrule
+\endfirsthead
+
+\multicolumn{3}{c}{\small Tabela~\ref{tab:matriz_testes} -- Matriz de Rastreabilidade entre Requisitos e Casos de Teste (continuação)} \\[4pt]
+\toprule
+\textbf{Req.} & \textbf{Tipo de Teste} & \textbf{Caso de Teste / Critério de Verificação} \\
+\midrule
+\endhead
+
+\multicolumn{3}{r}{\scriptsize\textit{(continua)}} \\
+\endfoot
+
+\bottomrule
+\addlinespace[4pt]
+\multicolumn{3}{c}{\small Fonte: autor (2026).} \\
+\endlastfoot
+
+RF01 & Integração & Cadastrar conta com perfil único (\texttt{MAE\_SOLO}, \texttt{DOADOR} ou \texttt{VOLUNTARIO}), validar rejeição de auto-atribuição de \texttt{ADMIN} e gravação opcional de registro profissional sem selo ativo. \\
+\addlinespace[2pt]
+RF02 & Integração & Autenticar com credenciais válidas (HTTP 200 + JWT) e inválidas (HTTP 401); confirmar bloqueio HTTP 403 quando um perfil tenta acessar rota restrita a outro perfil. \\
+\addlinespace[2pt]
+RF03 & Integração & Informar CEP válido no cadastro ou na edição (mock ViaCEP) e confirmar preenchimento automático de Estado, Município, Bairro e Zona, além de tratamento de erro para CEP inexistente. \\
+\addlinespace[2pt]
+RF04 & Integração & Criar tópicos e comentários em \texttt{DUVIDAS}, \texttt{DESABAFO} e \texttt{DICAS}; confirmar que \texttt{VOLUNTARIO} é exibido sem selo profissional até aprovação do \texttt{ADMIN} no painel. \\
+\addlinespace[2pt]
+RF05 & Unidade e Integração & Executar bateria de 100 frases em \texttt{TextoPublico} e \texttt{@SemPII} (bloqueio $\ge 90\%$ de CPF/telefone com HTTP 422; $\le 5\%$ de falsos positivos); confirmar envio de suspeita de endereço para fila oculta do \texttt{ADMIN}. \\
+\addlinespace[2pt]
+RF06 & Integração & Publicar anúncio na vitrine, filtrar por categoria, conservação e região, verificar remoção de metadados EXIF no \textit{upload} e confirmar limite de anúncios ativos para conta recém-criada. \\
+\addlinespace[2pt]
+RF07 & Integração & Publicar pedidos no mural com urgência (\texttt{BAIXA}, \texttt{MEDIA}, \texttt{ALTA}) e verificar filtragem territorial e visualização correta pelo perfil \texttt{DOADOR}. \\
+\addlinespace[2pt]
+RF08 & Unidade e Integração & Validar transições de \texttt{MatchDoacao} (Tabela~\ref{tab:status}), ausência de telefone/\texttt{wa.me} fora de \texttt{EM\_NEGOCIACAO}, disparo de e-mail via \texttt{NotificacaoPort} (mock Brevo), lembrete em 7 dias e cancelamento automático em 14 dias. \\
+\addlinespace[2pt]
+RF09 & Unidade e Integração & Encerrar conta e consultar diretamente o banco para confirmar sobrescrita irreversível de nome (``Usuária removida''), e-mail, telefone e \textit{hash} da senha, preservando chaves estrangeiras de tópicos e \textit{matches}. \\
+\addlinespace[2pt]
+RF10 & Integração & Bloquear usuária B a partir da conta A e confirmar que consultas de B ao fórum, mural e vitrine não retornam postagens, pedidos nem solicitações de A; confirmar registro de denúncia na fila do \texttt{ADMIN}. \\
+\addlinespace[2pt]
+RF11 & Integração & Tentar primeira publicação em \texttt{DESABAFO} ou primeiro pedido envolvendo criança sem aceite (recusa HTTP 422/403); após aceite, confirmar gravação de data, versão e vínculo em \texttt{Registro\-Consentimento}. \\
+\addlinespace[2pt]
+RNF01 & Arquitetura & Executar regras no ArchUnit garantindo zero importações de Spring, JPA ou Jakarta Validation no pacote de domínio. \\
+\addlinespace[2pt]
+RNF02 & Unidade e Integração & Verificar assinatura HS256 do token JWT gerado no login e confirmar armazenamento de senha exclusivamente como \textit{hash} BCrypt no banco. \\
+\addlinespace[2pt]
+RNF03 & Integração & Após cadastro e edição via CEP, inspecionar o registro gravado na tabela \texttt{USUARIO} para confirmar ausência de CEP, logradouro, número residencial ou coordenadas GPS. \\
+\addlinespace[2pt]
+RNF04 & Carga e Desempenho & Executar 20 usuários virtuais simultâneos por 3 minutos no k6 sobre listagens paginadas (1.000 doações e 1.000 tópicos, Render + Neon aquecido) e verificar $p95 < 500\text{ ms}$. \\
+\addlinespace[2pt]
+RNF05 & Integração e Inspeção & Enviar foto de alta resolução ($> 2\text{ MB}$) na vitrine e confirmar que o arquivo entregue pela URL do Cloudinary tem largura $\le 500\text{ px}$ e tamanho $\le 100\text{ KB}$. \\
+\addlinespace[2pt]
+RNF06 & Usabilidade e Acessibilidade & Verificar layout sem rolagem horizontal em 360 px, contraste WCAG 2.1 AA com nota de acessibilidade $\ge 90$ no Lighthouse, conclusão de todas as ações principais só com teclado e com TalkBack e inspeção heurística + percurso cognitivo (3 a 5 avaliadores). \\
+\addlinespace[2pt]
+RNF07 & Integração & Validar expiração do JWT em 30 minutos e confirmar recusa imediata (HTTP 401) na requisição seguinte de conta banida (\texttt{RF10}) ou excluída (\texttt{RF09}). \\
+\addlinespace[2pt]
+RNF08 & Integração & Enviar 6 tentativas consecutivas de login no mesmo minuto a partir do mesmo IP e confirmar resposta HTTP 429 a partir da sexta tentativa. \\
+\end{longtable}
+}

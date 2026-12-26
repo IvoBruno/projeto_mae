@@ -22,6 +22,8 @@ Para viabilizar essas entregas dentro da proposta de Tecnologia Social e manter 
         \addlinespace
         Armazenamento de Imagens & CDN de mídia com compressão dinâmica & Cloudinary (Free Tier) & 0,00 \\
         \addlinespace
+        Envio de E-mails Transacionais & Notificações por e-mail de mudança de status do \textit{match} (até 300/dia) & Brevo (Free Tier) & 0,00 \\
+        \addlinespace
         Repositório e CI/CD & Controle de versão e automação de testes com GitHub Actions & GitHub (Public Repo) & 0,00 \\
         \midrule
         \textbf{Total Geral} & \multicolumn{2}{l}{\textbf{Custo direto adicional para o projeto}} & \textbf{0,00} \\
@@ -29,5 +31,36 @@ Para viabilizar essas entregas dentro da proposta de Tecnologia Social e manter 
     \end{tabular}
     \vspace{0.2cm}
     
+    {\small Fonte: autor (2026).}
+\end{table}
+
+Por se apoiar em camadas gratuitas de terceiros e em um cronograma individual de 12 semanas, o projeto está sujeito a mudanças de cota, restrições de prazo e limitações operacionais. A Tabela~\ref{tab:riscos} sintetiza os principais riscos identificados, seu impacto e o plano de contingência adotado para cada cenário.
+
+\begin{table}[H]
+    \centering
+    \singlespacing
+    \caption{Análise de Riscos e Plano de Contingência do Projeto EloMaterno}
+    \label{tab:riscos}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{p{3.6cm}p{4.1cm}p{7.1cm}}
+        \toprule
+        \textbf{Risco} & \textbf{Impacto} & \textbf{Ação de Mitigação / Contingência} \\
+        \midrule
+        Alteração de regras ou limites nos planos gratuitos de hospedagem e banco (Render, Neon ou Vercel) & Indisponibilidade da API, do banco ou da SPA em produção. & Migrar o container Docker e o PostgreSQL para outro provedor gratuito (ex.: Koyeb ou Supabase) ajustando apenas variáveis de ambiente e o adaptador de persistência, sem alterar o núcleo de domínio. \\
+        \addlinespace[3pt]
+        Redução da cota gratuita do Cloudinary ou do Brevo & Falha no \textit{upload} de fotos da vitrine ou no envio de e-mails do \textit{match} (\texttt{RF08}). & Trocar o adaptador de \texttt{MidiaStoragePort} por alternativa gratuita (ex.: Cloudflare R2 ou Supabase Storage) e o de \texttt{NotificacaoPort} por outro provedor gratuito de e-mail, ou desativar os alertas mantendo a consulta na tela (corte \textit{Could}). \\
+        \addlinespace[3pt]
+        Instabilidade ou indisponibilidade da API pública ViaCEP & Falha no preenchimento automático de região por CEP (\texttt{RF03}). & Acionar \textit{fallback} no adaptador \texttt{ConsultaCepPort} para API pública equivalente (ex.: BrasilAPI) ou habilitar seleção manual de Estado, Município e Bairro. \\
+        \addlinespace[3pt]
+        Atraso em \textit{sprints} durante o desenvolvimento individual (12 semanas) & Risco de não concluir todo o escopo antes da defesa do TCC 2. & Aplicar a ordem de corte MoSCoW da Seção 5.3, removendo primeiro os recursos \textit{Could} (notificações por e-mail e selo profissional) e, se necessário, os itens \textit{Should} (\texttt{RF07} e fila administrativa do \texttt{RF10}), preservando todos os requisitos \textit{Must}. \\
+        \addlinespace[3pt]
+        Atraso ou baixa adesão de avaliadores na inspeção heurística (3 a 5 avaliadores) & Atraso ou insuficiência de pareceres na validação de usabilidade prevista na Seção 5.5. & Convidar colegas e docentes da área de computação do IFPI com antecedência na 5ª \textit{sprint}, com roteiro objetivo das personas e das 10 heurísticas de Nielsen, assegurando o mínimo de 3 avaliações completas antes da defesa. \\
+        \addlinespace[3pt]
+        Ausência de instituição parceira para moderação após a defesa & Paralisação da fila de revisão de endereços (\texttt{RF05}), selos (\texttt{RF04}) e denúncias (\texttt{RF10}). & Manter a instância em modo demonstrativo sob supervisão do autor até a banca e disponibilizar o código aberto (licença MIT) com guia de operação para coletivos ou órgãos que assumam o papel de \texttt{ADMIN}. \\
+        \bottomrule
+    \end{tabular}
+    \vspace{0.2cm}
+
     {\small Fonte: autor (2026).}
 \end{table}
