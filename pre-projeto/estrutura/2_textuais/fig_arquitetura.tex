@@ -29,7 +29,7 @@
     },
     entity/.style={
         rectangle, rounded corners=2pt, draw=orange!65!black, line width=0.65pt,
-        fill=white, minimum width=3.35cm, minimum height=0.52cm,
+        fill=white, minimum width=3.85cm, minimum height=0.52cm,
         align=center, inner sep=2pt, font=\sffamily\scriptsize
     },
     callarrow/.style={->, line width=0.8pt, draw=black!75},
@@ -38,22 +38,22 @@
 
 % --- Outer Hexagon: Camada de Aplicação (Ports & Use Cases) ---
 \filldraw[fill=blue!4, draw=blue!55!black, line width=1.15pt]
-    (-6.05, 3.85) -- (-4.55, 4.85) -- (4.55, 4.85) -- (6.05, 3.85) --
-    (6.05, -3.35) -- (4.55, -4.35) -- (-4.55, -4.35) -- (-6.05, -3.35) -- cycle;
+    (-6.35, 3.85) -- (-4.80, 4.85) -- (4.80, 4.85) -- (6.35, 3.85) --
+    (6.35, -3.35) -- (4.80, -4.35) -- (-4.80, -4.35) -- (-6.35, -3.35) -- cycle;
 
 \node[font=\sffamily\bfseries\small, text=blue!65!black] at (0, 4.22)
     {Camada de Aplicação (Casos de Uso e Contratos)};
 
 % Column subheaders inside Hexagon
-\node[font=\sffamily\bfseries\scriptsize, text=blue!70!black] at (-4.05, 3.22)
+\node[font=\sffamily\bfseries\scriptsize, text=blue!70!black] at (-4.30, 3.22)
     {Portas de Entrada (\textit{In})};
-\node[font=\sffamily\bfseries\scriptsize, text=teal!70!black] at (4.05, 3.22)
+\node[font=\sffamily\bfseries\scriptsize, text=teal!70!black] at (4.30, 3.22)
     {Portas de Saída (\textit{Out})};
 
 % --- Inner Hexagon/Core: Núcleo de Domínio ---
 \filldraw[fill=orange!8, draw=orange!65!black, line width=1.15pt]
-    (-2.05, 2.85) -- (-1.38, 3.40) -- (1.38, 3.40) -- (2.05, 2.85) --
-    (2.05, -2.65) -- (1.38, -3.20) -- (-1.38, -3.20) -- (-2.05, -2.65) -- cycle;
+    (-2.25, 2.85) -- (-1.52, 3.40) -- (1.52, 3.40) -- (2.25, 2.85) --
+    (2.25, -2.65) -- (1.52, -3.20) -- (-1.52, -3.20) -- (-2.25, -2.65) -- cycle;
 
 \node[font=\sffamily\bfseries\footnotesize, text=orange!55!black, align=center] at (0, 2.58)
     {Núcleo de Domínio\\[-1pt]{\scriptsize (Java Puro / Regras)}};
@@ -62,92 +62,95 @@
 \node[entity] (ent1) at (0, 1.65) {\texttt{\textbf{Doacao}} / \texttt{\textbf{Pedido}}};
 \node[entity] (ent2) at (0, 0.95) {\texttt{\textbf{MatchDoacao}}};
 \node[entity] (ent3) at (0, 0.25) {\texttt{\textbf{Topico}} / \texttt{\textbf{Comentario}}};
-\node[entity] (ent4) at (0, -0.45) {\texttt{\textbf{Usuario}} / \texttt{\textbf{Consentimento}}};
+\node[entity] (ent4) at (0, -0.45) {{\fontsize{6.2}{7.2}\selectfont\texttt{\textbf{Usuario}} / \texttt{\textbf{RegistroConsentimento}}}};
 \node[entity] (ent5) at (0, -1.15) {\texttt{\textbf{Bloqueio}} / \texttt{\textbf{Denuncia}}};
 \node[entity] (ent6) at (0, -1.85) {\texttt{\textbf{TextoPublico}} (VO)};
 
 \node[font=\sffamily\scriptsize, text=black!70] at (0, -2.65)
     {Sem \textit{frameworks}};
 
-% --- Driving Ports (Left inside Hexagon: x = -4.05) ---
-\node[portin] (pin1) at (-4.05, 2.30)
+% --- Driving Ports (Left inside Hexagon: x = -4.30) ---
+\node[portin] (pin1) at (-4.30, 2.30)
     {\textbf{Contas e Consentimento}\\[-1pt]\texttt{UsuarioUseCase}};
-\node[portin] (pin2) at (-4.05, 1.15)
+\node[portin] (pin2) at (-4.30, 1.15)
     {\textbf{Fórum Comunitário}\\[-1pt]\texttt{TopicoUseCase}};
-\node[portin] (pin3) at (-4.05, 0.00)
+\node[portin] (pin3) at (-4.30, 0.00)
     {\textbf{Vitrine e Mural}\\[-1pt]\texttt{Doacao/PedidoUseCase}};
-\node[portin] (pin4) at (-4.05, -1.15)
+\node[portin] (pin4) at (-4.30, -1.15)
     {\textbf{Match Seguro}\\[-1pt]\texttt{MatchDoacaoUseCase}};
-\node[portin] (pin5) at (-4.05, -2.30)
+\node[portin] (pin5) at (-4.30, -2.30)
     {\textbf{Moderação e Segurança}\\[-1pt]\texttt{ModeracaoUseCase}};
 
-% --- Driven Ports (Right inside Hexagon: x = +4.05) ---
-\node[portout] (pout1) at (4.05, 2.25)
+% --- Driven Ports (Right inside Hexagon: x = +4.30) ---
+\node[portout] (pout1) at (4.30, 2.25)
     {\textbf{Repositórios}\\[-1pt]{\scriptsize \texttt{*RepositoryPort}}};
-\node[portout] (pout2) at (4.05, 0.75)
+\node[portout] (pout2) at (4.30, 0.75)
     {\textbf{Imagens}\\[-1pt]{\scriptsize \texttt{MidiaStoragePort}}};
-\node[portout] (pout3) at (4.05, -0.75)
+\node[portout] (pout3) at (4.30, -0.75)
     {\textbf{Consulta de CEP}\\[-1pt]{\scriptsize \texttt{ConsultaCepPort}}};
-\node[portout] (pout4) at (4.05, -2.25)
+\node[portout] (pout4) at (4.30, -2.25)
     {\textbf{Notificação}\\[-1pt]{\scriptsize \texttt{NotificacaoPort}}};
 
 % --- External Client (Leftmost, outside Driving Adapters) ---
-\node[font=\sffamily\bfseries\footnotesize, text=blue!65!black, align=center] at (-13.25, 2.55)
+\node[font=\sffamily\bfseries\footnotesize, text=blue!65!black, align=center] at (-13.60, 2.55)
     {Cliente Externo\\[-1pt]{\scriptsize (Aplicação Web)}};
 
-\node[client] (cli1) at (-13.25, 0.95)
+\node[client] (cli1) at (-13.60, 0.95)
     {\textbf{SPA Web Cliente}\\[-1pt]{\scriptsize React.js + Vite + Zod}};
 
 % --- Driving Adapters (Dashed group between Client and Driving Ports) ---
 \draw[draw=black!45, dashed, line width=0.75pt, rounded corners=4pt, fill=gray!3]
-    (-10.05, -3.15) rectangle (-6.45, 2.15);
+    (-10.40, -3.15) rectangle (-6.80, 2.15);
 
-\node[font=\sffamily\bfseries\footnotesize, text=black!80, align=center] at (-8.25, 2.75)
+\node[font=\sffamily\bfseries\footnotesize, text=black!80, align=center] at (-8.60, 2.75)
     {Adaptadores Primários\\[-1pt]{\scriptsize (\textit{Driving} / Entrada)}};
 
-\node[adapter] (adin2) at (-8.25, 0.95)
+\node[adapter] (adin2) at (-8.60, 0.95)
     {\textbf{Controladores REST}\\[-1pt]{\scriptsize Spring Web + JWT}\\[-1pt]{\scriptsize DTOs com \texttt{@SemPII}}};
-\node[adapter] (adin3) at (-8.25, -2.35)
+\node[adapter] (adin3) at (-8.60, -2.35)
     {\textbf{Testes Automatizados}\\[-1pt]{\scriptsize JUnit 5 / MockMvc / ArchUnit}};
 
-% --- Driven Adapters (Outside Right: x = +8.25) ---
-\node[font=\sffamily\bfseries\footnotesize, text=black!80, align=center] at (8.25, 3.65)
+% --- Driven Adapters (Outside Right: x = +8.60) ---
+\node[font=\sffamily\bfseries\footnotesize, text=black!80, align=center] at (8.60, 3.65)
     {Adaptadores Secundários\\[-1pt]{\scriptsize (\textit{Driven} / Saída)}};
 
-\node[adapter] (adout1) at (8.25, 2.25)
+\node[adapter] (adout1) at (8.60, 2.25)
     {\textbf{Persistência Relacional}\\[-1pt]{\scriptsize Spring Data JPA $\rightarrow$ PostgreSQL}};
-\node[adapter] (adout2) at (8.25, 0.75)
+\node[adapter] (adout2) at (8.60, 0.75)
     {\textbf{Armazenamento CDN}\\[-1pt]{\scriptsize Adaptador $\rightarrow$ Cloudinary}};
-\node[adapter] (adout3) at (8.25, -0.75)
+\node[adapter] (adout3) at (8.60, -0.75)
     {\textbf{Busca Territorial}\\[-1pt]{\scriptsize Cliente HTTP $\rightarrow$ API ViaCEP}};
-\node[adapter] (adout4) at (8.25, -2.25)
+\node[adapter] (adout4) at (8.60, -2.25)
     {\textbf{Envio de Alertas}\\[-1pt]{\scriptsize Brevo (API REST / E-mail)}};
 
-% --- Connections: External Client -> Driving Adapters -> Ports In -> Core ---
+% --- Connections: External Client -> Driving Adapters -> Shared Bus -> Ports In -> Core ---
 \draw[callarrow, draw=blue!65!black] (cli1.east) -- node[above, font=\sffamily\scriptsize, text=black!80, align=center] {HTTPS/\\[-2pt]JSON} (adin2.west);
 
-% Bus from Controladores REST (x = -6.27) to all 5 Driving Ports
-\draw[callarrow] (adin2.east) -- (-6.27, 0.95) |- ([yshift=2pt]pin1.west);
-\draw[callarrow] (-6.27, 0.95) |- ([yshift=2pt]pin2.west);
-\draw[callarrow] (-6.27, 0.95) |- ([yshift=2pt]pin3.west);
-\draw[callarrow] (-6.27, 0.95) |- ([yshift=2pt]pin4.west);
-\draw[callarrow] (-6.27, 0.95) |- ([yshift=4pt]pin5.west);
+% Shared vertical bus at x = -6.57 driven by BOTH Controladores REST and Testes Automatizados
+\draw[line width=0.8pt, draw=black!75] (adin2.east) -- (-6.57, 0.95);
+\draw[line width=0.8pt, draw=black!65] (adin3.east) -- (-6.57, -2.35);
+\draw[line width=0.8pt, draw=black!75] (-6.57, 2.30) -- (-6.57, -2.35);
+\fill[black!75] (-6.57, 0.95) circle (1.3pt);
+\fill[black!75] (-6.57, -2.35) circle (1.3pt);
 
-% Direct test invocation from Testes Automatizados
-\draw[callarrow, draw=black!55] (adin3.east) -- ([yshift=-5pt]pin5.west);
+\draw[callarrow] (-6.57, 2.30) -- (pin1.west);
+\draw[callarrow] (-6.57, 1.15) -- (pin2.west);
+\draw[callarrow] (-6.57, 0.00) -- (pin3.west);
+\draw[callarrow] (-6.57, -1.15) -- (pin4.west);
+\draw[callarrow] (-6.57, -2.30) -- (pin5.west);
 
 % Ports In -> Domain Core
-\draw[callarrow, draw=blue!65!black] (pin1.east) -- (-2.05, 2.30);
-\draw[callarrow, draw=blue!65!black] (pin2.east) -- (-2.05, 1.15);
-\draw[callarrow, draw=blue!65!black] (pin3.east) -- (-2.05, 0.00);
-\draw[callarrow, draw=blue!65!black] (pin4.east) -- (-2.05, -1.15);
-\draw[callarrow, draw=blue!65!black] (pin5.east) -- (-2.05, -2.30);
+\draw[callarrow, draw=blue!65!black] (pin1.east) -- (-2.25, 2.30);
+\draw[callarrow, draw=blue!65!black] (pin2.east) -- (-2.25, 1.15);
+\draw[callarrow, draw=blue!65!black] (pin3.east) -- (-2.25, 0.00);
+\draw[callarrow, draw=blue!65!black] (pin4.east) -- (-2.25, -1.15);
+\draw[callarrow, draw=blue!65!black] (pin5.east) -- (-2.25, -2.30);
 
 % Core / Use Cases -> Driven Ports (Uso dos contratos de saída)
-\draw[callarrow, draw=teal!65!black] (2.05, 2.25) -- (pout1.west);
-\draw[callarrow, draw=teal!65!black] (2.05, 0.75) -- (pout2.west);
-\draw[callarrow, draw=teal!65!black] (2.05, -0.75) -- (pout3.west);
-\draw[callarrow, draw=teal!65!black] (2.05, -2.25) -- (pout4.west);
+\draw[callarrow, draw=teal!65!black] (2.25, 2.25) -- (pout1.west);
+\draw[callarrow, draw=teal!65!black] (2.25, 0.75) -- (pout2.west);
+\draw[callarrow, draw=teal!65!black] (2.25, -0.75) -- (pout3.west);
+\draw[callarrow, draw=teal!65!black] (2.25, -2.25) -- (pout4.west);
 
 % Driven Adapters -|> Driven Ports (Inversão de Dependência)
 \draw[implarrow] (adout1.west) -- (pout1.east);

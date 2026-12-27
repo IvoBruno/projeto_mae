@@ -31,85 +31,89 @@
     \node[font=\sffamily\bfseries\scriptsize, align=center, anchor=north] at (#2, #3-0.74) {#4};
 }
 
-% --- System Boundary ---
+% --- System Boundary (widened for clean <<include>> spacing) ---
 \filldraw[fill=blue!3, draw=blue!55!black, line width=1.1pt, rounded corners=4pt]
-    (-5.85, -5.85) rectangle (5.85, 5.25);
+    (-6.35, -5.85) rectangle (6.35, 5.25);
 
 \node[font=\sffamily\bfseries\small, text=blue!65!black] at (0, 4.88)
     {Sistema EloMaterno (MVP)};
 
 % --- Actors (Outside System Boundary) ---
-\stickman{mae}{-8.15}{2.30}{Mãe Solo\\[-1pt]{\normalfont\scriptsize\texttt{MAE\_SOLO}}}
-\stickman{vol}{-8.15}{-2.05}{Voluntário\\[-1pt]{\normalfont\scriptsize\texttt{VOLUNTARIO}}}
-\stickman{doa}{8.15}{2.30}{Doador\\[-1pt]{\normalfont\scriptsize\texttt{DOADOR}}}
-\stickman{adm}{8.15}{-3.45}{Administrador\\[-1pt]{\normalfont\scriptsize\texttt{ADMIN}}}
+\stickman{mae}{-8.65}{2.30}{Mãe Solo\\[-1pt]{\normalfont\scriptsize\texttt{MAE\_SOLO}}}
+\stickman{vol}{-8.65}{-2.05}{Voluntário\\[-1pt]{\normalfont\scriptsize\texttt{VOLUNTARIO}}}
+\stickman{doa}{8.65}{2.30}{Doador\\[-1pt]{\normalfont\scriptsize\texttt{DOADOR}}}
+\stickman{adm}{8.65}{-3.45}{Administrador\\[-1pt]{\normalfont\scriptsize\texttt{ADMIN}}}
 
 % --- Use Cases (Inside Boundary) ---
 \node[uc] (uc1) at (0, 3.85)
     {Cadastrar conta (CEP)\\[-1pt]e autenticar \texttt{(RF01--RF03)}};
 
-\node[uc] (uc2) at (-2.95, 2.15)
+\node[uc] (uc2) at (-3.35, 2.15)
     {Solicitar item e criar\\[-1pt]pedido \texttt{(RF06, RF07)}};
 
-\node[uc] (uc3) at (2.95, 2.15)
+\node[uc] (uc3) at (3.35, 2.15)
     {Anunciar item sem\\[-1pt]metadados \texttt{(RF06)}};
 
-\node[ucpriv] (uc9) at (-2.95, 0.25)
+\node[ucpriv] (uc9) at (-3.35, 0.25)
     {Registrar consentimento\\[-1pt]\texttt{(RF11)}};
 
-\node[uc] (uc4) at (2.95, 0.25)
+\node[uc] (uc4) at (3.35, 0.25)
     {Aprovar \textit{match}, liberar\\[-1pt]\texttt{wa.me} e concluir \texttt{(RF08)}};
 
-\node[uc] (uc5) at (-2.95, -1.65)
+\node[uc] (uc5) at (-3.35, -1.65)
     {Publicar e responder\\[-1pt]no fórum \texttt{(RF04)}};
 
-\node[ucpriv] (uc6) at (2.95, -1.65)
+\node[ucpriv] (uc6) at (3.35, -1.65)
     {Validar texto (\texttt{TextoPublico})\\[-1pt]\texttt{(RF05)}};
 
-\node[ucpriv] (uc8) at (-2.95, -3.45)
+\node[ucpriv] (uc8) at (-3.35, -3.45)
     {Bloquear perfil e\\[-1pt]denunciar \texttt{(RF10)}};
 
-\node[ucpriv, minimum width=4.45cm] (uc10) at (2.95, -3.45)
+\node[ucpriv, minimum width=4.45cm] (uc10) at (3.35, -3.45)
     {Moderar, banir e validar\\[-1pt]registros \texttt{(RF04, RF05, RF10)}};
 
 \node[ucpriv] (uc7) at (0, -4.95)
     {Encerrar conta e anonimizar\\[-1pt]dados \texttt{(RF09)}};
 
-% --- Actor Associations (routed cleanly clear of actor labels) ---
-% Mae Solo (exit at x = -7.45)
-\draw[assoc] (-7.45, 2.60) -- (uc1.west);
-\draw[assoc] (-7.45, 2.35) -- (uc2.west);
-\draw[assoc] (-7.45, 2.10) -- (-6.30, 1.35) -| (0.20, 1.18) -- (uc4.north west);
-\draw[assoc] (-7.45, 1.90) -- (-6.60, 0.15) -- (uc5.north west);
-\draw[assoc] (-7.45, 1.70) -- (-6.80, -2.65) -- (uc8.west);
-\draw[assoc] (-7.45, 1.50) -- (-7.00, -4.95) -- (uc7.west);
+% --- Actor Associations (routed cleanly without crossing use cases) ---
+% Mae Solo (exit at x = -7.95)
+\draw[assoc] (-7.95, 2.68) -- (-7.10, 3.85) -- (uc1.west);
+\draw[assoc] (-7.95, 2.45) -- (-6.00, 2.45) -- (-6.00, 2.15) -- (uc2.west);
+% MAE_SOLO -> uc4 routed cleanly through open gap above uc2 (y=3.02) and down center (x=0.00)
+\draw[assoc] (-7.95, 2.22) -- (-5.80, 2.22) -- (-5.80, 3.00) -- (0.00, 3.00) -- (0.00, 1.15) -- (uc4.north west);
+\draw[assoc] (-7.95, 1.95) -- (-7.05, 0.25) -- (uc5.north west);
+\draw[assoc] (-7.95, 1.72) -- (-7.25, -2.65) -- (uc8.west);
+\draw[assoc] (-7.95, 1.50) -- (-7.50, -4.95) -- (uc7.west);
 
-% Voluntario (exit at x = -7.35)
-\draw[assoc] (-7.35, -1.75) -- (-6.40, -0.45) |- ([yshift=-4pt]uc1.south west);
-\draw[assoc] (-7.35, -2.05) -- (uc5.west);
-\draw[assoc] (-7.35, -2.35) -- (-6.50, -4.68) -- ([yshift=4pt]uc7.west);
+% Voluntario (exit at x = -7.85)
+\draw[assoc] (-7.85, -1.75) -- (-6.75, -0.45) |- ([yshift=-4pt]uc1.south west);
+\draw[assoc] (-7.85, -2.05) -- (uc5.west);
+\draw[assoc] (-7.85, -2.35) -- (-7.00, -4.68) -- ([yshift=4pt]uc7.west);
 
-% Doador (exit at x = +7.45)
-\draw[assoc] (7.45, 2.60) -- (uc1.east);
-\draw[assoc] (7.45, 2.30) -- (uc3.east);
-\draw[assoc] (7.45, 2.00) -- (uc4.east);
-\draw[assoc] (7.45, 1.70) -- (6.65, -4.95) -- (uc7.east);
+% Doador (exit at x = +7.95)
+\draw[assoc] (7.95, 2.68) -- (7.10, 3.85) -- (uc1.east);
+\draw[assoc] (7.95, 2.38) -- (uc3.east);
+\draw[assoc] (7.95, 2.08) -- (7.00, 0.25) -- (uc4.east);
+\draw[assoc] (7.95, 1.75) -- (7.20, -4.95) -- (uc7.east);
 
-% Administrador (exit at x = +7.35)
-\draw[assoc] (7.35, -3.45) -- (uc10.east);
+% Administrador (exit at x = +7.85)
+\draw[assoc] (7.85, -3.45) -- (uc10.east);
+% ADMIN -> authentication (RF02 only, outer corridor x = 6.70)
+\draw[assoc] (7.85, -3.15) -- (6.70, -3.15) -- (6.70, 3.55) -- ([yshift=-6pt]uc1.east);
+\node[font=\sffamily\scriptsize, fill=white, inner sep=1pt, text=black!80] at (6.70, -1.35) {\texttt{RF02}};
 
 % --- Include / Extend Relationships ---
-\draw[dep] (uc5.east) -- node[ste, above] {$\ll$include$\gg$} (uc6.west);
+\draw[dep] (uc5.east) -- node[ste, above, yshift=1pt] {$\ll$include$\gg$} (uc6.west);
 \draw[dep] (uc9.north) -- node[ste, right] {$\ll$extend$\gg$} (uc2.south);
 \draw[dep] (uc9.south) -- node[ste, right] {$\ll$extend$\gg$} (uc5.north);
 
 % --- Legend Bar ---
-\draw[assoc] (-7.15, -6.35) -- (-6.25, -6.35);
-\node[anchor=west, font=\sffamily\scriptsize, text=black!80] at (-6.10, -6.35)
+\draw[assoc] (-7.45, -6.35) -- (-6.55, -6.35);
+\node[anchor=west, font=\sffamily\scriptsize, text=black!80] at (-6.40, -6.35)
     {Participação de perfil};
 
-\draw[dep] (-2.45, -6.35) -- (-1.55, -6.35);
-\node[anchor=west, font=\sffamily\scriptsize, text=black!80] at (-1.40, -6.35)
+\draw[dep] (-2.65, -6.35) -- (-1.75, -6.35);
+\node[anchor=west, font=\sffamily\scriptsize, text=black!80] at (-1.60, -6.35)
     {Dependência (\textit{include} / \textit{extend})};
 
 \draw[orange!65!black, fill=orange!6, line width=0.8pt] (2.95, -6.50) rectangle (3.50, -6.20);

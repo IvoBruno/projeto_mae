@@ -65,7 +65,7 @@ RF07 \newline \textit{Should} & Mural de Pedidos de Ajuda & Permitir que mães s
 \addlinespace[2pt]
 RF08 \newline \textit{Must} & Match de Doação & Gerenciar as solicitações (\texttt{SOLICITADO}, \texttt{ANUNCIADO}, \texttt{EM\_NEGOCIACAO}, \texttt{CONCLUIDO}, \texttt{CANCELADO}), liberar o link do WhatsApp (\texttt{wa.me}) em fluxo seguro e enviar notificações por e-mail (via Brevo) a cada mudança de status (detalhados na Tabela~\ref{tab:status}); notificações \textit{Web Push} ficam previstas como trabalho futuro. & \textcite[178]{santos2026}; \textcite{cavoukian2009}; \textcite[11]{araujo2025} \\
 \addlinespace[2pt]
-RF09 \newline \textit{Must} & Exclusão Lógica e Anonimização & Permitir encerrar a conta a qualquer momento. Nome, e-mail, telefone e \textit{hash} da senha são sobrescritos de forma irreversível; o registro permanece como ``Usuária removida'' para manter a integridade de tópicos e \textit{matches}. Nas cópias automáticas do banco (Neon), o histórico rotativo expira ao fim da janela de retenção do plano gratuito (6 horas). & \textcite[art. 18]{brasil2018}; \textcite[3-4]{moura2024} \\
+RF09 \newline \textit{Must} & Exclusão Lógica e Anonimização & Permitir encerrar a conta a qualquer momento. Nome, e-mail, telefone, recorte territorial, registro profissional e \textit{hash} da senha são sobrescritos ou limpos de forma irreversível; o registro permanece como ``Usuária removida'' para manter a integridade de tópicos, itens, pedidos e \textit{matches}. Nas cópias automáticas do banco (Neon), o histórico rotativo expira ao fim da janela de retenção do plano gratuito (6 horas). & \textcite[art. 18]{brasil2018}; \textcite[3-4]{moura2024} \\
 \addlinespace[2pt]
 RF10 \newline \textit{Should} & Denúncia e Bloqueio Preventivo de Usuários & Permitir que a usuária bloqueie imediatamente qualquer perfil suspeito (como ex-companheiros mal-intencionados), ocultando suas postagens, pedidos e solicitações de doação para a conta bloqueada, além de registrar denúncia para análise e banimento pelo perfil \texttt{ADMIN}. & \textcite[11]{araujo2025}; \textcite{cavoukian2009} \\
 \addlinespace[2pt]
@@ -177,36 +177,36 @@ Para atender aos requisitos funcionais e às restrições de desempenho e privac
 \endlastfoot
 
 Arquitetura de Software & Arquitetura Hexagonal (\textit{Ports \& Adapters}) & Isola o núcleo para facilitar a troca futura de serviços gratuitos caso mudem seus limites de uso, mexendo apenas no adaptador correspondente, além de permitir testar regras de privacidade sem subir banco de dados. \\
-\addlinespace[3pt]
+\addlinespace[1.5pt]
 \textit{Back-end} (API REST) & Java 17+ / Spring Boot 3 & Combina tipagem estática, que evita erros silenciosos em regras sensíveis de dados, com a produtividade do ecossistema Spring para um único desenvolvedor cumprir as seis \textit{sprints}. \\
-\addlinespace[3pt]
+\addlinespace[1.5pt]
 Segurança e Sessão & Spring Security + JWT + BCrypt & O JWT dispensa guardar sessão na memória curta da hospedagem gratuita, e o BCrypt já traz \textit{salt} nativo para proteger as senhas. \\
-\addlinespace[3pt]
+\addlinespace[1.5pt]
 \textit{Front-end} (SPA) & React.js (Vite) + Tailwind CSS & Como as telas principais exigem login, uma SPA leve com Vite faz mais sentido que \textit{frameworks} SSR pesados (como Next.js); o Tailwind agiliza o ajuste para celulares. \\
-\addlinespace[3pt]
+\addlinespace[1.5pt]
 Validação de Formulários & React Hook Form + Zod & Barra erros de preenchimento direto no celular sem travar aparelhos básicos nem gastar dados móveis à toa com requisições inválidas. \\
-\addlinespace[3pt]
+\addlinespace[1.5pt]
 Banco de Dados e Migrações & PostgreSQL 15+ / Flyway & Preferido frente a bancos NoSQL pela integridade transacional nas doações e pelas buscas rápidas de bairro com B-Tree nativa, sem precisar de extensões pesadas de GPS como PostGIS. O Flyway mantém o esquema versionado. \\
-\addlinespace[3pt]
+\addlinespace[1.5pt]
 Armazenamento de Imagens & Cloudinary CDN & Tira o peso de \textit{upload} e tratamento de fotos do servidor gratuito e já entrega imagens leves para poupar a franquia móvel das usuárias. \\
-\addlinespace[3pt]
-Qualidade e Testes & JUnit 5 + ArchUnit + k6 & Conjunto gratuito e leve: JUnit 5 testa o domínio em milissegundos, ArchUnit trava desvios de camadas no código e k6 executa ensaios de carga contra a API publicada sem exigir infraestrutura paga. \\
-\addlinespace[3pt]
+\addlinespace[1.5pt]
+Qualidade e Testes & JUnit 5 + Spring Boot Test / MockMvc + ArchUnit + k6 + Lighthouse & Conjunto gratuito e leve: JUnit 5 testa o domínio em milissegundos, Spring Boot Test e MockMvc validam as rotas REST, ArchUnit trava desvios de camadas no código, k6 executa ensaios de carga contra a API publicada e Lighthouse audita acessibilidade móvel sem exigir infraestrutura paga. \\
+\addlinespace[1.5pt]
 Infraestrutura e Deploy & Docker + Render + Neon + Vercel & Docker evita diferenças entre a máquina local e a nuvem, e os provedores oferecem camadas gratuitas integradas ao GitHub. O Render gratuito desliga o serviço após 15 minutos sem tráfego (com \textit{cold start} de cerca de 1 minuto) e o Neon suspende a computação após 5 minutos de inatividade (retomando automaticamente em centenas de milissegundos, sem pausa manual). Como mitigação, um \textit{ping} agendado via GitHub Actions em rota leve (\texttt{/health}, sem consultar o banco) manterá a API ativa dentro das 750 h/mês do Render sem consumir a cota mensal do Neon. \\
-\addlinespace[3pt]
+\addlinespace[1.5pt]
 Validação de endereços & ViaCEP & API pública gratuita e sem chave de acesso que evita erros de digitação de cidade e bairro no celular. \\
-\addlinespace[3pt]
+\addlinespace[1.5pt]
 Notificações por E-mail & Brevo (API REST / Free Tier) & Envia alertas transacionais de mudança de status do \textit{match} (\texttt{RF08}) pela porta \texttt{NotificacaoPort} sem exigir \textit{service worker} na SPA nem domínio pago, oferecendo até 300 e-mails/dia no plano gratuito. Notificações \textit{Web Push} ficam fora do MVP como trabalho futuro. \\
 \end{longtable}
 }
 
-Na organização interna do \textit{back-end}, as entidades do negócio (\texttt{Usuario}, \texttt{Registro\-Consentimento}, \texttt{Topico}, \texttt{Comentario}, \texttt{Doacao}, \texttt{Pedido}, \texttt{MatchDoacao}, \texttt{Bloqueio} e \texttt{Denuncia}) e o objeto de valor \texttt{TextoPublico} ficam isolados no núcleo de domínio em Java puro, sem depender de \textit{frameworks} externos. Toda comunicação com o que está fora passa por contratos explícitos divididos entre portas de entrada, acionadas pelos adaptadores primários (controladores REST, consumidos pela SPA React via HTTPS/JSON, e testes automatizados), e portas de saída, implementadas pelos adaptadores de banco de dados, envio de imagens, busca de CEP e notificações. Entre as portas de entrada, o caso de uso \texttt{ModeracaoUseCase} concentra bloqueios, denúncias, revisão da fila de endereços e conferência de registros profissionais pelo \texttt{ADMIN} (Figura~\ref{fig:arquitetura}).
+Na organização interna do \textit{back-end}, as entidades do negócio (\texttt{Usuario}, \texttt{Registro\-Consentimento}, \texttt{Topico}, \texttt{Comentario}, \texttt{Doacao}, \texttt{Pedido}, \texttt{Match\-Doacao}, \texttt{Blo\-queio} e \texttt{Denuncia}) e o objeto de valor \texttt{TextoPublico} ficam isolados no núcleo de domínio em Java puro, sem depender de \textit{frameworks} externos. Toda comunicação com o que está fora passa por contratos explícitos divididos entre portas de entrada, acionadas pelos adaptadores primários (controladores REST, consumidos pela SPA React via HTTPS/JSON, e testes automatizados), e portas de saída, implementadas pelos adaptadores de banco de dados, envio de imagens, busca de CEP e notificações. Entre as portas de entrada, o caso de uso \texttt{ModeracaoUseCase} concentra bloqueios, denúncias, revisão da fila de endereços e conferência de registros profissionais pelo \texttt{ADMIN} (Figura~\ref{fig:arquitetura}).
 
 \input{estrutura/2_textuais/fig_arquitetura}
 
 Dois elementos desse desenho concentram as travas de privacidade que serão cobradas mais adiante nos testes. O primeiro é a entidade \texttt{MatchDoacao}. Em vez de tratar o controle da entrega dentro do próprio anúncio, essa classe registra separadamente cada tentativa de combinação entre doador e mãe, guarda os status da Tabela~\ref{tab:status} e impede a geração do link \texttt{wa.me} fora da fase \texttt{EM\_NEGOCIACAO}. Já o segundo é o objeto de valor \texttt{TextoPublico}, implementado em Java puro no núcleo de domínio: seu construtor rejeita padrões de CPF ou telefone por expressões regulares e sinaliza menções suspeitas de endereço residencial para revisão oculta na fila de moderação do \texttt{ADMIN}. Na borda HTTP, a anotação customizada \texttt{@SemPII} (baseada em Jakarta Validation) fica restrita aos DTOs do adaptador REST e invoca essa mesma regra de \texttt{TextoPublico} para devolver erro HTTP 422 sem introduzir dependência de \textit{framework} no domínio.
 
-No plano de persistência, o modelo conceitual de dados materializa as regras de minimização territorial e conformidade com a LGPD ao excluir logradouros da entidade \texttt{USUARIO}, isolar aceites de termos e denúncias e preservar as chaves estrangeiras após a anonimização de conta (Figura~\ref{fig:der}).
+No plano de persistência, o modelo conceitual de dados materializa as regras de minimização territorial e conformidade com a LGPD ao excluir logradouros da entidade \texttt{USUARIO}, mapear as entidades de negócio \texttt{Doacao} e \texttt{Pedido} para as tabelas \texttt{ITEM\_\-DOACAO} e \texttt{PE\-DIDO\_AJUDA}, isolar aceites de termos, bloqueios e denúncias em tabelas próprias e preservar as chaves estrangeiras após a anonimização de conta (Figura~\ref{fig:der}).
 
 \input{estrutura/2_textuais/fig_der}
 
@@ -291,7 +291,7 @@ RF07 & Integração & Publicar pedidos no mural com urgência (\texttt{BAIXA}, \
 \addlinespace[2pt]
 RF08 & Unidade e Integração & Validar transições de \texttt{MatchDoacao} (Tabela~\ref{tab:status}), ausência de telefone/\texttt{wa.me} fora de \texttt{EM\_NEGOCIACAO}, disparo de e-mail via \texttt{NotificacaoPort} (mock Brevo), lembrete em 7 dias e cancelamento automático em 14 dias. \\
 \addlinespace[2pt]
-RF09 & Unidade e Integração & Encerrar conta e consultar diretamente o banco para confirmar sobrescrita irreversível de nome (``Usuária removida''), e-mail, telefone e \textit{hash} da senha, preservando chaves estrangeiras de tópicos e \textit{matches}. \\
+RF09 & Unidade e Integração & Encerrar conta e consultar diretamente o banco para confirmar sobrescrita ou limpeza irreversível de nome (``Usuária removida''), e-mail, telefone, recorte territorial, registro profissional e \textit{hash} da senha, preservando chaves estrangeiras de tópicos, itens, pedidos e \textit{matches}. \\
 \addlinespace[2pt]
 RF10 & Integração & Bloquear usuária B a partir da conta A e confirmar que consultas de B ao fórum, mural e vitrine não retornam postagens, pedidos nem solicitações de A; confirmar registro de denúncia na fila do \texttt{ADMIN}. \\
 \addlinespace[2pt]

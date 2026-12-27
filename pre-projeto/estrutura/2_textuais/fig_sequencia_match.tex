@@ -17,7 +17,8 @@
     note/.style={
         rectangle, rounded corners=2pt, draw=orange!65!black, line width=0.75pt,
         fill=orange!6, align=left, font=\sffamily\scriptsize, inner sep=4pt
-    }
+    },
+    mlab/.style={above, font=\sffamily\scriptsize, fill=white, inner sep=1.2pt}
 ]
 
 % --- Participants (4.6cm spacing between lifelines) ---
@@ -31,10 +32,10 @@
     (-8.8, -6.55) rectangle (8.8, -10.25);
 
 % --- Lifelines ---
-\draw[lifeline] (-6.9, -0.49) -- (-6.9, -12.60);
-\draw[lifeline] (-2.3, -0.49) -- (-2.3, -12.60);
-\draw[lifeline] (2.3, -0.49)  -- (2.3, -12.60);
-\draw[lifeline] (6.9, -0.49)  -- (6.9, -12.60);
+\draw[lifeline] (-6.9, -0.49) -- (-6.9, -14.65);
+\draw[lifeline] (-2.3, -0.49) -- (-2.3, -14.65);
+\draw[lifeline] (2.3, -0.49)  -- (2.3, -14.65);
+\draw[lifeline] (6.9, -0.49)  -- (6.9, -14.65);
 
 % --- Combined Fragment: alt (Vitrine vs Mural) ---
 \draw[draw=blue!55!black, line width=0.85pt, rounded corners=2pt]
@@ -48,47 +49,66 @@
     {[Vitrine de Enxovais (\texttt{RF06}): com aprovação prévia]};
 
 % Vitrine messages
-\draw[msg] (-6.9, -1.68) -- node[above, font=\sffamily\scriptsize] {1a. Toca ``Tenho interesse''} (-2.3, -1.68);
-\draw[msg] (-2.3, -2.22) -- node[above, font=\sffamily\scriptsize] {1b. \texttt{POST /matches} (apenas apelido)} (2.3, -2.22);
-\draw[ret] (2.3, -2.76) -- node[above, font=\sffamily\scriptsize, text=black!80] {2. Notifica (\texttt{ANUNCIADO}, sem telefone)} (6.9, -2.76);
-\draw[msg] (6.9, -3.32) -- node[above, font=\sffamily\scriptsize] {3. Aceita e informa WhatsApp} (2.3, -3.32);
+\draw[msg] (-6.9, -1.68) -- node[mlab] {1a. Toca ``Tenho interesse''} (-2.3, -1.68);
+\draw[msg] (-2.3, -2.22) -- node[mlab] {1b. \texttt{POST /matches} (apenas apelido)} (2.3, -2.22);
+\draw[ret] (2.3, -2.76) -- node[mlab, text=black!80] {2. E-mail via Brevo (\texttt{ANUNCIADO}, sem tel.)} (6.9, -2.76);
+\draw[msg] (6.9, -3.32) -- node[mlab] {3. Aceita e informa WhatsApp} (2.3, -3.32);
 \draw[msg] (2.3, -3.72) -- (2.95, -3.72) -- (2.95, -4.12) -- (2.3, -4.12);
-\node[anchor=west, font=\sffamily\scriptsize, align=left] at (3.05, -3.92)
+\node[anchor=west, font=\sffamily\scriptsize, align=left, fill=white, inner sep=1pt] at (3.05, -3.92)
     {4. Trava item; status = \texttt{EM\_NEGOCIACAO}};
 
 % Alt divider: Mural
 \draw[dashed, draw=blue!55!black, line width=0.75pt] (-8.8, -4.40) -- (8.8, -4.40);
-\node[anchor=west, font=\sffamily\bfseries\scriptsize, text=blue!70!black] at (-8.65, -4.68)
+\node[anchor=west, font=\sffamily\bfseries\scriptsize, text=blue!70!black, fill=white, inner sep=1pt] at (-8.65, -4.68)
     {[Mural de Pedidos (\texttt{RF07}): atendimento direto]};
 
-\draw[msg] (6.9, -5.22) -- node[above, font=\sffamily\scriptsize] {1'. Atende pedido (\texttt{SOLICITADO}) + WhatsApp} (2.3, -5.22);
+\draw[msg] (6.9, -5.22) -- node[mlab] {1'. Atende pedido (\texttt{SOLICITADO}) + WhatsApp} (2.3, -5.22);
 \draw[msg] (2.3, -5.58) -- (2.95, -5.58) -- (2.95, -6.00) -- (2.3, -6.00);
-\node[anchor=west, font=\sffamily\scriptsize, align=left] at (3.05, -5.79)
+\node[anchor=west, font=\sffamily\scriptsize, align=left, fill=white, inner sep=1pt] at (3.05, -5.79)
     {2'. Cria \texttt{MatchDoacao};\\[-1pt]status = \texttt{EM\_NEGOCIACAO}};
 
 % --- Privacy Controlled Contact Block (content above lifelines) ---
 \node[anchor=west, font=\sffamily\bfseries\scriptsize, text=orange!60!black, fill=orange!5, inner sep=1.5pt] at (-8.65, -6.82)
     {Liberação controlada do contato (somente em \texttt{EM\_NEGOCIACAO})};
 
-\draw[ret] (2.3, -7.85) -- node[above, font=\sffamily\scriptsize, text=black!80, align=center]
+\draw[ret] (2.3, -7.85) -- node[above, font=\sffamily\scriptsize, text=black!80, align=center, fill=orange!5, inner sep=1pt]
     {5. \texttt{GET /matches/\{id\}}\\[-1pt](link \texttt{wa.me} do doador)} (-2.3, -7.85);
 
 \node[note, anchor=west, text width=5.65cm] at (2.60, -7.75)
     {\textbf{Trava de privacidade:} outra usuária recebe HTTP 403; fora de \texttt{EM\_NEGOCIACAO}, o telefone não vai no JSON.};
 
-\draw[ret] (-2.3, -8.75) -- node[above, font=\sffamily\scriptsize, text=black!80] {6. Alerta de entrega segura} (-6.9, -8.75);
+\draw[ret] (-2.3, -8.75) -- node[above, font=\sffamily\scriptsize, text=black!80, fill=orange!5, inner sep=1pt] {6. Alerta de entrega segura} (-6.9, -8.75);
 \node[anchor=west, font=\sffamily\scriptsize, text=orange!55!black, fill=orange!5, inner sep=1.5pt] at (-6.75, -9.10)
     {(conferir perfil, privacidade no WhatsApp, sem endereço, local público/CRAS)};
 
 \draw[msg, draw=teal!65!black] (-6.9, -9.80) -- node[above, font=\sffamily\scriptsize, text=teal!65!black, fill=orange!5, inner sep=1.5pt]
     {7. Mãe abre link \texttt{wa.me} externamente no WhatsApp (fora da plataforma, número fica visível ao doador)} (6.9, -9.80);
 
-% --- Closing Status Transition ---
-\draw[msg] (-6.9, -10.80) -- node[above, font=\sffamily\scriptsize] {8. Após entrega, marca \texttt{CONCLUIDO}} (-2.3, -10.80);
-\draw[msg] (-2.3, -11.40) -- node[above, font=\sffamily\scriptsize] {9. Atualiza (\texttt{CONCLUIDO} ou \texttt{CANCELADO})} (2.3, -11.40);
-\draw[msg] (2.3, -11.80) -- (2.95, -11.80) -- (2.95, -12.24) -- (2.3, -12.24);
-\node[anchor=west, font=\sffamily\scriptsize, align=left] at (3.05, -12.02)
-    {10. Retira das listagens públicas,\\[-1pt]mantendo histórico das partes};
+% --- Combined Fragment: alt (CONCLUIDO vs CANCELADO) ---
+\draw[draw=blue!55!black, line width=0.85pt, rounded corners=2pt]
+    (-8.8, -10.50) rectangle (8.8, -14.35);
+
+\fill[blue!10] (-8.8, -10.50) rectangle (-7.45, -10.95);
+\draw[draw=blue!55!black, line width=0.75pt] (-8.8, -10.95) -- (-7.45, -10.95) -- (-7.25, -10.75) -- (-7.25, -10.50);
+\node[font=\sffamily\bfseries\scriptsize, text=blue!70!black] at (-8.12, -10.72) {alt};
+
+\node[anchor=west, font=\sffamily\bfseries\scriptsize, text=teal!70!black, fill=white, inner sep=1pt] at (-7.10, -10.72)
+    {[\texttt{CONCLUIDO}: entrega confirmada pela \texttt{MAE\_SOLO}]};
+
+\draw[msg] (-6.9, -11.35) -- node[mlab] {8a. Marca \texttt{CONCLUIDO}} (-2.3, -11.35);
+\draw[msg] (-2.3, -11.82) -- node[mlab] {8b. \texttt{PATCH /matches/\{id\}} (\texttt{CONCLUIDO})} (2.3, -11.82);
+\draw[msg] (2.3, -12.00) -- (2.95, -12.00) -- (2.95, -12.38) -- (2.3, -12.38);
+\node[anchor=west, font=\sffamily\scriptsize, align=left, fill=white, inner sep=1pt] at (3.05, -12.19)
+    {9. Retira das listagens públicas,\\[-1pt]mantendo histórico das partes};
+
+\draw[dashed, draw=blue!55!black, line width=0.75pt] (-8.8, -12.64) -- (8.8, -12.64);
+\node[anchor=west, font=\sffamily\bfseries\scriptsize, text=red!65!black, fill=white, inner sep=1pt] at (-8.65, -12.92)
+    {[\texttt{CANCELADO}: \texttt{MAE\_SOLO}, \texttt{DOADOR} ou expiração de 14 dias]};
+
+\draw[msg] (6.9, -13.45) -- node[mlab] {8'. Cancela (motivo opcional) ou Sistema [14d]} (2.3, -13.45);
+\draw[msg] (2.3, -13.65) -- (2.95, -13.65) -- (2.95, -14.08) -- (2.3, -14.08);
+\node[anchor=west, font=\sffamily\scriptsize, align=left, fill=white, inner sep=1pt] at (3.05, -13.86)
+    {9'. Revoga \texttt{wa.me}; reabre\\[-1pt]\texttt{ANUNCIADO} / \texttt{SOLICITADO}};
 
 \end{tikzpicture}%
 }
